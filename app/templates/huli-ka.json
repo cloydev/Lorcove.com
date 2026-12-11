@@ -1,0 +1,265 @@
+{
+    "id": "huli-ka",
+    "version": 1,
+    "name": "Huli Ka!",
+    "occasion": "fun",
+    "access": "free",
+    "freePhotos": "each",
+    "ctaWho": [
+        "from {myName}"
+    ],
+    "srTitle": "Evidence from {myName}",
+    "slugPatterns": [
+        "{myName}-&-{yourName}",
+        "{yourName}-&-{myName}",
+        "{myName}",
+        "{yourName}"
+    ],
+    "quick": [
+        {
+            "field": "myName",
+            "label": "Your name",
+            "placeholder": "Your name"
+        },
+        {
+            "field": "yourName",
+            "label": "Their name",
+            "placeholder": "Their name"
+        }
+    ],
+    "computed": [],
+    "sections": [
+        {
+            "id": "reel",
+            "label": "Photo & video reel",
+            "hint": "At the end, your photos and videos play as a reel.",
+            "default": false,
+            "tier": "premium"
+        },
+        {
+            "id": "surprise",
+            "label": "Surprise clip",
+            "hint": "Plays the moment they tap the cover: a greeting, a meme, a dance. Up to 3, one after another, each from where you choose.",
+            "default": false,
+            "tier": "premium"
+        }
+    ],
+    "blocks": [],
+    "palettes": [],
+    "typography": [],
+    "effects": [],
+    "decor": [],
+    "variants": [],
+    "align": "center",
+    "summary": "A prank in telenovela weather: the sky darkens, rain and thunder roll in, the barangay group chat buzzes that they were seen with someone, and Exhibit A arrives: a blurry CCTV still of them with a hooded mystery someone. They defend themselves, tap ENHANCE three times… and the hood comes off: it was you all along, in a fake moustache. The storm breaks into a rainbow. Not guilty (only of being cute).",
+    "coverEyebrow": "Breaking chismis",
+    "find": "fun game prank huli ka caught spotted chismis tsismis marites bagyo storm rain thunder kulog kidlat evidence ebidensya cctv enhance disguise jowa couple barkada friend meme funny kilig selos",
+    "art": {
+        "dir": "huli-ka",
+        "tint": "#ffd60a",
+        "stageBg": "#0d1220",
+        "stageInk": "#ffffff",
+        "alt": "A chismis card in a thunderstorm: SPOTTED! over a CCTV still of a photo and a hooded mystery someone",
+        "galleryAlt": "A chismis card held up in the rain"
+    },
+    "play": {
+        "game": "huli",
+        "art": []
+    },
+    "fields": [
+        {
+            "id": "myName",
+            "type": "text",
+            "label": "Me",
+            "placeholder": "Your name or nickname",
+            "maxLength": 24,
+            "tier": "free",
+            "group": "names",
+            "required": true,
+            "hint": "Messenger shows “… sent a magic” with your name. You are the mystery someone."
+        },
+        {
+            "id": "yourName",
+            "type": "text",
+            "label": "You",
+            "placeholder": "Their name or nickname",
+            "maxLength": 24,
+            "tier": "free",
+            "group": "names",
+            "required": true,
+            "hint": "The one who gets “caught”."
+        },
+        {
+            "id": "place",
+            "type": "text",
+            "label": "Where they were “seen”",
+            "placeholder": "sa mall",
+            "default": "sa mall",
+            "maxLength": 30,
+            "tier": "free",
+            "group": "names",
+            "hint": "The chismis says: “nakita ko si … sa mall kanina”. Try “sa Jollibee” or “sa simbahan”."
+        },
+        {
+            "id": "yourPhotos",
+            "type": "gallery",
+            "label": "Photos of you",
+            "tier": "free",
+            "group": "media",
+            "maxItems": 3,
+            "default": [
+                "photo-her-1",
+                "photo-her-2",
+                "photo-her-3"
+            ],
+            "hint": "Up to 3. The first one is the evidence: on the cover and in Exhibit A."
+        },
+        {
+            "id": "myPhotos",
+            "type": "gallery",
+            "label": "Photos of me",
+            "tier": "free",
+            "group": "media",
+            "maxItems": 3,
+            "default": [
+                "photo-him-1",
+                "photo-him-2",
+                "photo-him-3"
+            ],
+            "hint": "Up to 3. The first one is under the hood (it’s you, in disguise)."
+        },
+        {
+            "id": "video1",
+            "type": "media",
+            "label": "Video 1",
+            "accept": [
+                "video"
+            ],
+            "tier": "free",
+            "group": "media",
+            "section": "reel",
+            "default": {
+                "source": "stock",
+                "id": "clip-night-drive"
+            }
+        },
+        {
+            "id": "video2",
+            "type": "media",
+            "label": "Video 2",
+            "accept": [
+                "video"
+            ],
+            "tier": "free",
+            "group": "media",
+            "section": "reel",
+            "default": {
+                "source": "stock",
+                "id": "clip-hand-in-hand"
+            }
+        },
+        {
+            "id": "video3",
+            "type": "media",
+            "label": "Video 3",
+            "accept": [
+                "video"
+            ],
+            "tier": "free",
+            "group": "media",
+            "section": "reel",
+            "default": {
+                "source": "stock",
+                "id": "clip-pillow-fight"
+            }
+        },
+        {
+            "id": "clip1",
+            "type": "media",
+            "label": "Surprise clip 1",
+            "accept": [
+                "video"
+            ],
+            "tier": "free",
+            "group": "media",
+            "section": "surprise",
+            "default": {
+                "source": "none"
+            }
+        },
+        {
+            "id": "clip2",
+            "type": "media",
+            "label": "Surprise clip 2",
+            "accept": [
+                "video"
+            ],
+            "tier": "free",
+            "group": "media",
+            "section": "surprise",
+            "default": {
+                "source": "none"
+            }
+        },
+        {
+            "id": "clip3",
+            "type": "media",
+            "label": "Surprise clip 3",
+            "accept": [
+                "video"
+            ],
+            "tier": "free",
+            "group": "media",
+            "section": "surprise",
+            "default": {
+                "source": "none"
+            }
+        },
+        {
+            "id": "line1",
+            "type": "text",
+            "label": "The reveal",
+            "maxLength": 40,
+            "default": "Ako lang pala ’yon! 🥸",
+            "tier": "premium",
+            "group": "words"
+        },
+        {
+            "id": "line2",
+            "type": "text",
+            "label": "After the storm",
+            "maxLength": 60,
+            "default": "Walang iba. Ikaw lang. 🌈",
+            "tier": "premium",
+            "group": "words"
+        },
+        {
+            "id": "message",
+            "type": "textarea",
+            "label": "Last words",
+            "maxLength": 200,
+            "default": "Sorry sa kaba. 😂\nPero totoo ’yon: ikaw lang ang hinahanap ko.",
+            "tier": "premium",
+            "group": "words"
+        },
+        {
+            "id": "music",
+            "type": "audio",
+            "label": "Music",
+            "tier": "premium",
+            "group": "media",
+            "default": {
+                "source": "stock",
+                "id": "music-storm"
+            },
+            "hint": "Your own song works too: choose where it starts, right at the line you want."
+        }
+    ],
+    "sample": {
+        "fields": {
+            "myName": "Paolo",
+            "yourName": "Bea",
+            "place": "sa mall"
+        }
+    }
+}

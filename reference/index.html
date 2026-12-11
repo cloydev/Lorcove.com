@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Loren Arena</title>
+<style>
+:root {
+  --bg: #f6f7fb;
+  --panel: #ffffff;
+  --ink: #17202f;
+  --muted: #697386;
+  --line: #dfe4ec;
+  --red: #ef476f;
+  --blue: #2563eb;
+  --gold: #f5b942;
+  --green: #22a06b;
+  --shadow: 0 18px 50px rgba(23, 32, 47, 0.14);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 12% 12%, rgba(239, 71, 111, 0.16), transparent 28%),
+    radial-gradient(circle at 85% 8%, rgba(37, 99, 235, 0.14), transparent 30%),
+    linear-gradient(180deg, #ffffff 0%, var(--bg) 58%, #eef2f8 100%);
+  overflow-x: hidden;
+}
+
+button {
+  font: inherit;
+}
+
+.app {
+  min-height: 100vh;
+  display: grid;
+  grid-template-rows: auto 1fr;
+}
+
+.topbar {
+  width: min(1180px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 18px 0 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.brand-mark {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  color: white;
+  font-size: 1.35rem;
+  background: linear-gradient(135deg, var(--red), var(--blue));
+  box-shadow: 0 10px 28px rgba(37, 99, 235, 0.2);
+}
+
+.brand h1 {
+  margin: 0;
+  font-size: clamp(1.15rem, 3vw, 1.65rem);
+  line-height: 1.05;
+  letter-spacing: 0;
+}
+
+.brand p {
+  margin: 3px 0 0;
+  color: var(--muted);
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
+.sound-btn {
+  flex: 0 0 auto;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.78);
+  color: var(--ink);
+  min-width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  cursor: pointer;
+  box-shadow: 0 8px 22px rgba(23, 32, 47, 0.08);
+}
+
+.shell {
+  width: min(1180px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 12px 0 32px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 18px;
+  align-items: stretch;
+}
+
+.arena {
+  min-height: 680px;
+  border: 1px solid rgba(223, 228, 236, 0.9);
+  border-radius: 8px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0.72)),
+    linear-gradient(135deg, rgba(239, 71, 111, 0.08), rgba(37, 99, 235, 0.08));
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  position: relative;
+}
+
+.arena::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(23, 32, 47, 0.04) 1px, transparent 1px),
+    linear-gradient(180deg, rgba(23, 32, 47, 0.04) 1px, transparent 1px);
+  background-size: 42px 42px;
+  mask-image: linear-gradient(180deg, black, transparent 82%);
+  pointer-events: none;
+}
+
+.score-strip {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 14px;
+  align-items: center;
+  padding: 18px;
+  background: rgba(255, 255, 255, 0.76);
+  border-bottom: 1px solid var(--line);
+}
+
+.fighter-stat {
+  min-width: 0;
+}
+
+.stat-name {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+  font-weight: 900;
+}
+
+.stat-name span:last-child {
+  color: var(--muted);
+  font-weight: 800;
+}
+
+.meter {
+  height: 12px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #edf1f6;
+  border: 1px solid #e2e7ef;
+}
+
+.meter-fill {
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  transition: width 0.28s ease;
+}
+
+.meter-fill.red {
+  background: linear-gradient(90deg, #ff7a9a, var(--red));
+}
+
+.meter-fill.blue {
+  background: linear-gradient(90deg, #60a5fa, var(--blue));
+}
+
+.round-badge {
+  width: 114px;
+  min-height: 74px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  background: #ffffff;
+  box-shadow: 0 10px 24px rgba(23, 32, 47, 0.08);
+  font-weight: 950;
+}
+
+.round-badge small {
+  display: block;
+  color: var(--muted);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+}
+
+.stage {
+  position: relative;
+  z-index: 1;
+  min-height: 428px;
+  display: grid;
+  grid-template-columns: 1fr 150px 1fr;
+  align-items: end;
+  gap: 12px;
+  padding: 34px 28px 20px;
+}
+
+.stage::after {
+  content: "";
+  position: absolute;
+  left: 5%;
+  right: 5%;
+  bottom: 24px;
+  height: 150px;
+  background:
+    linear-gradient(90deg, rgba(239, 71, 111, 0.14), transparent 30%, transparent 70%, rgba(37, 99, 235, 0.14)),
+    linear-gradient(180deg, #f9fafc, #e4eaf3);
+  border: 1px solid #d5dde8;
+  border-radius: 8px;
+  box-shadow: inset 0 16px 38px rgba(255, 255, 255, 0.76);
+  z-index: -1;
+}
+
+.fighter {
+  display: grid;
+  place-items: center;
+  gap: 12px;
+  transition: transform 0.18s ease;
+}
+
+.fighter.attack-left {
+  animation: punchLeft 0.36s ease;
+}
+
+.fighter.attack-right {
+  animation: punchRight 0.36s ease;
+}
+
+.fighter.hit {
+  animation: shake 0.34s ease;
+}
+
+.portrait-wrap {
+  width: clamp(132px, 23vw, 210px);
+  aspect-ratio: 0.82;
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+.portrait {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  border-radius: 8px;
+  border: 5px solid white;
+  box-shadow: 0 22px 42px rgba(23, 32, 47, 0.22);
+  background: #fff;
+}
+
+.glove {
+  position: absolute;
+  bottom: 20%;
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: white;
+  font-size: 1.85rem;
+  box-shadow: 0 12px 24px rgba(23, 32, 47, 0.22);
+  border: 3px solid white;
+}
+
+.fighter-left .glove {
+  right: -22px;
+  background: var(--red);
+}
+
+.fighter-right .glove {
+  left: -22px;
+  background: var(--blue);
+  transform: scaleX(-1);
+}
+
+.nameplate {
+  width: min(220px, 100%);
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.9);
+  padding: 10px 12px;
+  text-align: center;
+  font-weight: 950;
+  box-shadow: 0 10px 24px rgba(23, 32, 47, 0.09);
+}
+
+.nameplate small {
+  display: block;
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 0.74rem;
+  font-weight: 800;
+}
+
+.versus {
+  align-self: center;
+  display: grid;
+  gap: 10px;
+  place-items: center;
+  padding-bottom: 72px;
+}
+
+.vs-medal {
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #111827;
+  color: white;
+  font-size: 1.7rem;
+  font-weight: 950;
+  border: 7px solid #ffffff;
+  box-shadow: 0 20px 38px rgba(17, 24, 39, 0.22);
+}
+
+.combo-pill {
+  min-height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: #fff8e1;
+  color: #8a5b00;
+  border: 1px solid #f4d36f;
+  font-size: 0.84rem;
+  font-weight: 950;
+  white-space: nowrap;
+}
+
+.impact {
+  position: absolute;
+  z-index: 6;
+  left: 50%;
+  top: 44%;
+  transform: translate(-50%, -50%);
+  min-width: 86px;
+  text-align: center;
+  color: white;
+  background: #111827;
+  border: 3px solid #ffffff;
+  border-radius: 999px;
+  padding: 9px 14px;
+  font-weight: 950;
+  box-shadow: 0 16px 34px rgba(17, 24, 39, 0.25);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.impact.show {
+  animation: impactPop 0.68s ease;
+}
+
+.controls {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  padding: 0 18px 18px;
+}
+
+.action-btn {
+  min-height: 54px;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+  color: #ffffff;
+  font-weight: 950;
+  box-shadow: 0 12px 24px rgba(23, 32, 47, 0.14);
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.action-btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.02);
+}
+
+.action-btn:active {
+  transform: translateY(1px);
+}
+
+.action-btn.red {
+  background: linear-gradient(135deg, #ff6d8d, var(--red));
+}
+
+.action-btn.blue {
+  background: linear-gradient(135deg, #60a5fa, var(--blue));
+}
+
+.action-btn.dark {
+  background: linear-gradient(135deg, #283244, #111827);
+}
+
+.action-btn.gold {
+  background: linear-gradient(135deg, #f8d36d, #d98d06);
+}
+
+.side-panel {
+  display: grid;
+  gap: 14px;
+}
+
+.panel {
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 14px 34px rgba(23, 32, 47, 0.09);
+  padding: 16px;
+}
+
+.panel h2 {
+  margin: 0 0 12px;
+  font-size: 1rem;
+}
+
+.announcer {
+  min-height: 104px;
+  display: grid;
+  align-content: center;
+  gap: 8px;
+}
+
+.announcer strong {
+  display: block;
+  font-size: 1.18rem;
+  line-height: 1.2;
+}
+
+.announcer span {
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.45;
+  font-weight: 700;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.mini-stat {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 11px;
+  background: #f8fafc;
+}
+
+.mini-stat span {
+  display: block;
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.mini-stat strong {
+  display: block;
+  margin-top: 5px;
+  font-size: 1.2rem;
+}
+
+.timeline {
+  display: grid;
+  gap: 8px;
+  max-height: 228px;
+  overflow: auto;
+  padding-right: 4px;
+}
+
+.log-item {
+  border-radius: 8px;
+  background: #f8fafc;
+  border: 1px solid #e5eaf2;
+  padding: 9px 10px;
+  color: #334155;
+  font-size: 0.84rem;
+  font-weight: 800;
+}
+
+.mode-list {
+  display: grid;
+  gap: 8px;
+}
+
+.mode {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #ffffff;
+  padding: 11px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-weight: 900;
+}
+
+.mode small {
+  color: var(--muted);
+  font-weight: 800;
+}
+
+.confetti {
+  position: fixed;
+  top: -24px;
+  width: 10px;
+  height: 16px;
+  border-radius: 3px;
+  pointer-events: none;
+  z-index: 20;
+  animation: confettiFall 1.8s ease-in forwards;
+}
+
+@keyframes punchLeft {
+  0%, 100% { transform: translateX(0) rotate(0); }
+  42% { transform: translateX(42px) rotate(3deg); }
+}
+
+@keyframes punchRight {
+  0%, 100% { transform: translateX(0) rotate(0); }
+  42% { transform: translateX(-42px) rotate(-3deg); }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-9px); }
+  50% { transform: translateX(8px); }
+  75% { transform: translateX(-4px); }
+}
+
+@keyframes impactPop {
+  0% { transform: translate(-50%, -50%) scale(0.55); opacity: 0; }
+  20% { transform: translate(-50%, -50%) scale(1.08); opacity: 1; }
+  100% { transform: translate(-50%, -88%) scale(0.88); opacity: 0; }
+}
+
+@keyframes confettiFall {
+  0% { transform: translateY(0) rotate(0); opacity: 1; }
+  100% { transform: translateY(105vh) rotate(540deg); opacity: 0; }
+}
+
+@media (max-width: 900px) {
+  .shell {
+    grid-template-columns: 1fr;
+  }
+
+  .arena {
+    min-height: auto;
+  }
+
+  .side-panel {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 680px) {
+  .topbar,
+  .shell {
+    width: min(100% - 20px, 1180px);
+  }
+
+  .topbar {
+    align-items: flex-start;
+  }
+
+  .score-strip {
+    grid-template-columns: 1fr;
+  }
+
+  .round-badge {
+    width: 100%;
+    min-height: 56px;
+  }
+
+  .stage {
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+    padding: 24px 14px 16px;
+  }
+
+  .versus {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    padding-bottom: 0;
+  }
+
+  .vs-medal {
+    width: 70px;
+    height: 70px;
+    font-size: 1.25rem;
+    border-width: 5px;
+  }
+
+  .portrait-wrap {
+    width: min(42vw, 172px);
+  }
+
+  .glove {
+    width: 44px;
+    height: 44px;
+    font-size: 1.45rem;
+  }
+
+  .controls {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .side-panel {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">🥊</div>
+      <div>
+        <h1>Loren Arena</h1>
+        <p>Playful punch battle, arcade scoring, zero serious damage.</p>
+      </div>
+    </div>
+    <button class="sound-btn" id="soundBtn" type="button" aria-label="Toggle music">♪</button>
+  </header>
+
+  <main class="shell">
+    <section class="arena" aria-label="Punch battle arena">
+      <div class="score-strip">
+        <div class="fighter-stat">
+          <div class="stat-name"><span>You</span><span id="meHpText">100 HP</span></div>
+          <div class="meter"><div class="meter-fill red" id="meHp"></div></div>
+        </div>
+
+        <div class="round-badge">
+          <div><small>Round</small><span id="roundText">1 / 3</span></div>
+        </div>
+
+        <div class="fighter-stat">
+          <div class="stat-name"><span>Loren</span><span id="lorenHpText">100 HP</span></div>
+          <div class="meter"><div class="meter-fill blue" id="lorenHp"></div></div>
+        </div>
+      </div>
+
+      <div class="stage">
+        <div class="fighter fighter-left" id="meFighter">
+          <div class="portrait-wrap">
+            <img class="portrait" src="images/me.jpg" alt="You">
+            <div class="glove">✊</div>
+          </div>
+          <div class="nameplate">Player One<small>Power punches and comeback energy</small></div>
+        </div>
+
+        <div class="versus">
+          <div class="vs-medal">VS</div>
+          <div class="combo-pill" id="comboPill">Combo x1</div>
+        </div>
+
+        <div class="fighter fighter-right" id="lorenFighter">
+          <div class="portrait-wrap">
+            <img class="portrait" src="images/loren2.jpg" alt="Loren">
+            <div class="glove">✊</div>
+          </div>
+          <div class="nameplate">Loren<small>Fast counters and dramatic dodges</small></div>
+        </div>
+
+        <div class="impact" id="impact">Punch!</div>
+      </div>
+
+      <div class="controls">
+        <button class="action-btn red" type="button" id="jabBtn">Jab</button>
+        <button class="action-btn blue" type="button" id="lorenBtn">Loren Hit</button>
+        <button class="action-btn gold" type="button" id="specialBtn">Special</button>
+        <button class="action-btn dark" type="button" id="resetBtn">Reset Match</button>
+      </div>
+    </section>
+
+    <aside class="side-panel">
+      <section class="panel announcer">
+        <h2>Announcer</h2>
+        <strong id="announceTitle">Ready in the arena.</strong>
+        <span id="announceText">Tap buttons to trade playful punches, build combos, and win three quick rounds.</span>
+      </section>
+
+      <section class="panel">
+        <h2>Match Stats</h2>
+        <div class="stats-grid">
+          <div class="mini-stat"><span>Your Score</span><strong id="meScore">0</strong></div>
+          <div class="mini-stat"><span>Loren Score</span><strong id="lorenScore">0</strong></div>
+          <div class="mini-stat"><span>Best Combo</span><strong id="bestCombo">x1</strong></div>
+          <div class="mini-stat"><span>Hits Landed</span><strong id="hits">0</strong></div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Entertainment Modes</h2>
+        <div class="mode-list">
+          <div class="mode"><span>Combo Rush</span><small>Active</small></div>
+          <div class="mode"><span>Random Crits</span><small>On</small></div>
+          <div class="mode"><span>Victory Confetti</span><small>On</small></div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Fight Log</h2>
+        <div class="timeline" id="log"></div>
+      </section>
+    </aside>
+  </main>
+</div>
+
+<audio id="bgMusic" loop>
+  <source src="music/bg1.mp3" type="audio/mpeg">
+</audio>
+<audio id="hitSound">
+  <source src="music/eat.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+var state = {
+  meHp: 100,
+  lorenHp: 100,
+  round: 1,
+  maxRounds: 3,
+  meScore: 0,
+  lorenScore: 0,
+  combo: 1,
+  bestCombo: 1,
+  hits: 0,
+  locked: false,
+  musicOn: false
+};
+
+var lines = [
+  "Clean hit. The crowd definitely noticed.",
+  "A quick counter lands with arcade-perfect timing.",
+  "That was dramatic enough for a replay.",
+  "The gloves are flying, but the vibes are still friendly.",
+  "A stylish strike. Ten points for presentation."
+];
+
+var finishLines = [
+  "Round secured. That one had main-event energy.",
+  "Knockout moment. Confetti committee, please report.",
+  "That final hit looked expensive."
+];
+
+var el = {
+  meHp: document.getElementById("meHp"),
+  lorenHp: document.getElementById("lorenHp"),
+  meHpText: document.getElementById("meHpText"),
+  lorenHpText: document.getElementById("lorenHpText"),
+  roundText: document.getElementById("roundText"),
+  meScore: document.getElementById("meScore"),
+  lorenScore: document.getElementById("lorenScore"),
+  bestCombo: document.getElementById("bestCombo"),
+  hits: document.getElementById("hits"),
+  comboPill: document.getElementById("comboPill"),
+  impact: document.getElementById("impact"),
+  meFighter: document.getElementById("meFighter"),
+  lorenFighter: document.getElementById("lorenFighter"),
+  announceTitle: document.getElementById("announceTitle"),
+  announceText: document.getElementById("announceText"),
+  log: document.getElementById("log"),
+  bgMusic: document.getElementById("bgMusic"),
+  hitSound: document.getElementById("hitSound"),
+  soundBtn: document.getElementById("soundBtn")
+};
+
+function clamp(value) {
+  return Math.max(0, Math.min(100, value));
+}
+
+function render() {
+  el.meHp.style.width = state.meHp + "%";
+  el.lorenHp.style.width = state.lorenHp + "%";
+  el.meHpText.textContent = state.meHp + " HP";
+  el.lorenHpText.textContent = state.lorenHp + " HP";
+  el.roundText.textContent = state.round + " / " + state.maxRounds;
+  el.meScore.textContent = state.meScore;
+  el.lorenScore.textContent = state.lorenScore;
+  el.comboPill.textContent = "Combo x" + state.combo;
+  el.bestCombo.textContent = "x" + state.bestCombo;
+  el.hits.textContent = state.hits;
+}
+
+function announce(title, text) {
+  el.announceTitle.textContent = title;
+  el.announceText.textContent = text;
+}
+
+function addLog(text) {
+  var item = document.createElement("div");
+  item.className = "log-item";
+  item.textContent = text;
+  el.log.prepend(item);
+  while (el.log.children.length > 8) {
+    el.log.lastChild.remove();
+  }
+}
+
+function showImpact(text) {
+  el.impact.textContent = text;
+  el.impact.classList.remove("show");
+  void el.impact.offsetWidth;
+  el.impact.classList.add("show");
+}
+
+function animateHit(attacker, target, side) {
+  attacker.classList.remove("attack-left", "attack-right");
+  target.classList.remove("hit");
+  void attacker.offsetWidth;
+  attacker.classList.add(side === "left" ? "attack-left" : "attack-right");
+  target.classList.add("hit");
+  setTimeout(function() {
+    attacker.classList.remove("attack-left", "attack-right");
+    target.classList.remove("hit");
+  }, 420);
+}
+
+function playHit() {
+  el.hitSound.currentTime = 0;
+  el.hitSound.play().catch(function() {});
+}
+
+function attackByMe(power) {
+  if (state.locked) return;
+  var crit = Math.random() > 0.78;
+  var damage = power + Math.floor(Math.random() * 8) + (crit ? 9 : 0);
+  var score = damage * state.combo;
+
+  state.lorenHp = clamp(state.lorenHp - damage);
+  state.meScore += score;
+  state.combo += 1;
+  state.bestCombo = Math.max(state.bestCombo, state.combo);
+  state.hits += 1;
+
+  animateHit(el.meFighter, el.lorenFighter, "left");
+  showImpact(crit ? "Critical!" : "Pow!");
+  playHit();
+  announce(crit ? "Critical punch landed." : "You landed a hit.", lines[Math.floor(Math.random() * lines.length)]);
+  addLog("You hit Loren for " + damage + " damage. +" + score + " score.");
+  render();
+  checkRound();
+}
+
+function attackByLoren() {
+  if (state.locked) return;
+  var dodge = Math.random() > 0.82;
+  if (dodge) {
+    state.combo = 1;
+    showImpact("Dodge!");
+    announce("You dodged Loren.", "That footwork deserves its own highlight reel.");
+    addLog("You dodged Loren's counter.");
+    render();
+    return;
+  }
+
+  var damage = 10 + Math.floor(Math.random() * 12);
+  state.meHp = clamp(state.meHp - damage);
+  state.lorenScore += damage * 2;
+  state.combo = 1;
+  state.hits += 1;
+
+  animateHit(el.lorenFighter, el.meFighter, "right");
+  showImpact("Bam!");
+  playHit();
+  announce("Loren counters.", "Fast, stylish, and a little too confident.");
+  addLog("Loren hit you for " + damage + " damage.");
+  render();
+  checkRound();
+}
+
+function specialMove() {
+  if (state.locked) return;
+  if (state.combo < 3) {
+    announce("Special not ready.", "Build combo x3 first, then unleash the cinematic punch.");
+    showImpact("Charge!");
+    return;
+  }
+  attackByMe(24);
+  state.combo = 1;
+  burstConfetti(12);
+  addLog("Special move used. The arena lights approved.");
+  render();
+}
+
+function checkRound() {
+  if (state.meHp > 0 && state.lorenHp > 0) return;
+  state.locked = true;
+
+  var youWon = state.lorenHp <= 0;
+  var title = youWon ? "You win the round." : "Loren wins the round.";
+  var text = finishLines[Math.floor(Math.random() * finishLines.length)];
+  announce(title, text);
+  showImpact(youWon ? "Round Win!" : "Round Lost!");
+  burstConfetti(youWon ? 28 : 12);
+  addLog(title + " Moving to the next round.");
+
+  setTimeout(function() {
+    if (state.round >= state.maxRounds) {
+      finishMatch();
+      return;
+    }
+    state.round += 1;
+    state.meHp = 100;
+    state.lorenHp = 100;
+    state.combo = 1;
+    state.locked = false;
+    announce("Round " + state.round + " begins.", "Fresh health bars, same friendly chaos.");
+    render();
+  }, 1300);
+}
+
+function finishMatch() {
+  var winner = state.meScore >= state.lorenScore ? "You take the match." : "Loren takes the match.";
+  announce(winner, "Final score: You " + state.meScore + " - Loren " + state.lorenScore + ".");
+  showImpact("Final!");
+  burstConfetti(44);
+  addLog("Match finished. " + winner);
+  state.locked = true;
+  render();
+}
+
+function resetMatch() {
+  state.meHp = 100;
+  state.lorenHp = 100;
+  state.round = 1;
+  state.meScore = 0;
+  state.lorenScore = 0;
+  state.combo = 1;
+  state.bestCombo = 1;
+  state.hits = 0;
+  state.locked = false;
+  el.log.innerHTML = "";
+  announce("Ready in the arena.", "Tap buttons to trade playful punches, build combos, and win three quick rounds.");
+  addLog("New match started.");
+  render();
+}
+
+function burstConfetti(amount) {
+  var colors = ["#ef476f", "#2563eb", "#f5b942", "#22a06b", "#111827"];
+  for (var i = 0; i < amount; i++) {
+    var piece = document.createElement("div");
+    piece.className = "confetti";
+    piece.style.left = Math.random() * 100 + "vw";
+    piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+    piece.style.animationDelay = Math.random() * 0.45 + "s";
+    piece.style.transform = "rotate(" + Math.random() * 180 + "deg)";
+    document.body.appendChild(piece);
+    setTimeout(function(node) {
+      node.remove();
+    }, 2300, piece);
+  }
+}
+
+function toggleMusic() {
+  state.musicOn = !state.musicOn;
+  if (state.musicOn) {
+    el.bgMusic.volume = 0.5;
+    el.bgMusic.play().catch(function() {});
+    el.soundBtn.textContent = "♫";
+  } else {
+    el.bgMusic.pause();
+    el.soundBtn.textContent = "♪";
+  }
+}
+
+document.getElementById("jabBtn").addEventListener("click", function() {
+  attackByMe(12);
+});
+document.getElementById("lorenBtn").addEventListener("click", attackByLoren);
+document.getElementById("specialBtn").addEventListener("click", specialMove);
+document.getElementById("resetBtn").addEventListener("click", resetMatch);
+el.soundBtn.addEventListener("click", toggleMusic);
+
+document.addEventListener("keydown", function(event) {
+  if (event.key === "a" || event.key === "A") attackByMe(12);
+  if (event.key === "l" || event.key === "L") attackByLoren();
+  if (event.key === " ") {
+    event.preventDefault();
+    specialMove();
+  }
+});
+
+addLog("Arena loaded. Press A, L, or Space for keyboard play.");
+render();
+</script>
+</body>
+</html>

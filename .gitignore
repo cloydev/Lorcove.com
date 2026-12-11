@@ -1,0 +1,11 @@
+.env
+.env.*
+!.env.example
+storage/*
+!storage/.htaccess
+public/media/
+deploy/
+dist/
+*.log
+# Google OAuth client downloads (the secret is not used by Lorcove; never commit it)
+client_secret*.json

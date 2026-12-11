@@ -1,0 +1,122 @@
+{
+    "id": "scene-theatre",
+    "alt": "A small theatre, its velvet curtain drawn",
+    "table": "#2c0a0f",
+    "fields": [
+        {
+            "id": "title",
+            "type": "words"
+        },
+        {
+            "id": "caption",
+            "type": "words"
+        },
+        {
+            "id": "lead",
+            "type": "words"
+        },
+        {
+            "id": "over",
+            "type": "words"
+        },
+        {
+            "id": "names",
+            "type": "words"
+        },
+        {
+            "id": "words",
+            "type": "words"
+        },
+        {
+            "id": "media",
+            "type": "media"
+        }
+    ],
+    "tones": {
+        "theatre": {
+            "cover": "#6f0d1b",
+            "caption": "#6f0d1b",
+            "left": "#6f0d1b"
+        }
+    },
+    "play": {
+        "from": [
+            0.24,
+            0.38,
+            0.52,
+            0.26
+        ],
+        "after": 1300,
+        "sound": "curtain"
+    },
+    "scene": {
+        "film": {
+            "aspect": {
+                "portrait": 0.5,
+                "landscape": 1.7778
+            },
+            "width": {
+                "portrait": 720,
+                "landscape": 1440
+            },
+            "photo": {
+                "field": "media",
+                "face": "settled",
+                "on": [
+                    0,
+                    0,
+                    1,
+                    1
+                ]
+            }
+        },
+        "focus": {
+            "portrait": [
+                0.04,
+                0.03,
+                0.92,
+                0.88
+            ],
+            "landscape": [
+                0.14,
+                0.02,
+                0.72,
+                0.94
+            ]
+        },
+        "slots": {
+            "cover": {
+                "pose": "always",
+                "face": "label",
+                "on": [
+                    0.02,
+                    0.04,
+                    0.96,
+                    0.92
+                ],
+                "lines": [
+                    {
+                        "text": "{title}",
+                        "style": "title"
+                    }
+                ]
+            },
+            "caption": {
+                "pose": "always",
+                "face": "caption",
+                "on": [
+                    0.02,
+                    0.04,
+                    0.96,
+                    0.92
+                ],
+                "lines": [
+                    {
+                        "text": "{caption}",
+                        "style": "tag"
+                    }
+                ]
+            }
+        }
+    }
+}

@@ -1,0 +1,145 @@
+{
+    "id": "scene-camera",
+    "alt": "An instant camera with a living photo",
+    "table": "#a58be8",
+    "fields": [
+        {
+            "id": "title",
+            "type": "words"
+        },
+        {
+            "id": "caption",
+            "type": "words"
+        },
+        {
+            "id": "lead",
+            "type": "words"
+        },
+        {
+            "id": "over",
+            "type": "words"
+        },
+        {
+            "id": "names",
+            "type": "words"
+        },
+        {
+            "id": "words",
+            "type": "words"
+        },
+        {
+            "id": "media",
+            "type": "media"
+        }
+    ],
+    "tones": {
+        "camera": {
+            "cover": "#4b3a73",
+            "caption": "#5a4687",
+            "left": "#4b2f9c"
+        }
+    },
+    "play": {
+        "from": [
+            0.3,
+            0.3,
+            0.4,
+            0.22
+        ],
+        "after": 1650,
+        "sound": "camera",
+        "soundAt": 440,
+        "flash": 500
+    },
+    "scene": {
+        "film": {
+            "aspect": {
+                "portrait": 0.5,
+                "landscape": 1.7778
+            },
+            "width": {
+                "portrait": 720,
+                "landscape": 1440
+            },
+            "photo": {
+                "field": "media",
+                "face": "settled",
+                "on": [
+                    0,
+                    0,
+                    1,
+                    1
+                ]
+            }
+        },
+        "focus": {
+            "portrait": [
+                0.06,
+                0.05,
+                0.88,
+                0.84
+            ],
+            "landscape": [
+                0.07,
+                0.02,
+                0.8,
+                0.95
+            ]
+        },
+        "slots": {
+            "cover": {
+                "pose": "always",
+                "face": "label",
+                "on": [
+                    0.03,
+                    0.04,
+                    0.94,
+                    0.92
+                ],
+                "lines": [
+                    {
+                        "text": "{title}",
+                        "style": "tag"
+                    }
+                ]
+            },
+            "caption": {
+                "pose": "settled",
+                "face": "caption",
+                "on": [
+                    0,
+                    0.04,
+                    1,
+                    0.92
+                ],
+                "lines": [
+                    {
+                        "text": "{caption}",
+                        "style": "name"
+                    }
+                ]
+            },
+            "left": {
+                "pose": "always",
+                "face": "aside",
+                "on": [
+                    0.05,
+                    0.08,
+                    0.9,
+                    0.84
+                ],
+                "lines": [
+                    {
+                        "text": "{over}",
+                        "style": "eyebrow"
+                    },
+                    {
+                        "text": "{names}",
+                        "style": "names"
+                    }
+                ],
+                "only": "landscape"
+            }
+        }
+    }
+}

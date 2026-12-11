@@ -1,0 +1,13 @@
+# When this project folder itself is the web root (e.g. http://localhost/lorcove/ under XAMPP),
+# only public/ is reachable. Production should point the domain at public/ (Hostinger: public_html).
+Options -Indexes
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^(app|storage|database|bin|tests|docs|integrations|deploy|dist|studio3d[a-z0-9-]*|icons)(/|$) - [F,L]
+  RewriteRule ^\.env - [F,L]
+  RewriteCond %{REQUEST_URI} !/public/
+  RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
+<FilesMatch "^\.(env|git)">
+  Require all denied
+</FilesMatch>

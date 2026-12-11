@@ -1,0 +1,53 @@
+# Lorcove — Apache / LiteSpeed (Hostinger) configuration for the public web root.
+Options -Indexes -MultiViews
+DirectoryIndex index.php
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Canonical HTTPS in production (LiteSpeed and Apache both set HTTPS).
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https
+  RewriteCond %{HTTP_HOST} !(localhost|^127\.|^10\.|^192\.168\.|^172\.(1[6-9]|2[0-9]|3[01])\.) [NC]
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+  # Versioned code assets: /assets/v{build}/js/app.js → /assets/js/app.js
+  RewriteRule ^assets/v[0-9a-z]+/(.+)$ assets/$1 [L,E=LC_IMMUTABLE:1]
+
+  # Real files are served directly; everything else goes to the front controller.
+  RewriteCond %{REQUEST_FILENAME} -f
+  RewriteRule ^ - [L]
+  RewriteRule ^ index.php [L,QSA]
+</IfModule>
+
+<IfModule mod_headers.c>
+  <FilesMatch "\.(js|css|woff2|svg)$">
+    Header set Cache-Control "public, max-age=31536000, immutable" env=REDIRECT_LC_IMMUTABLE
+  </FilesMatch>
+  <FilesMatch "\.(webp|png|jpg|jpeg|mp4|m4a|ico)$">
+    Header set Cache-Control "public, max-age=604800"
+  </FilesMatch>
+  Header always set X-Content-Type-Options "nosniff"
+</IfModule>
+
+<IfModule mod_mime.c>
+  AddType image/webp .webp
+  AddType font/woff2 .woff2
+  AddType audio/mp4 .m4a
+  AddType text/javascript .js
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript application/json image/svg+xml
+</IfModule>
+
+# Never serve dotfiles or stray PHP other than the front controller.
+<FilesMatch "^\.">
+  Require all denied
+</FilesMatch>
+<FilesMatch "\.php$">
+  Require all denied
+</FilesMatch>
+<Files "index.php">
+  Require all granted
+</Files>

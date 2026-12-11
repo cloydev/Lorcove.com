@@ -1,0 +1,123 @@
+{
+    "id": "scene-watch",
+    "alt": "A gold pocket watch with a picture in its lid",
+    "table": "#151b57",
+    "fields": [
+        {
+            "id": "title",
+            "type": "words"
+        },
+        {
+            "id": "caption",
+            "type": "words"
+        },
+        {
+            "id": "lead",
+            "type": "words"
+        },
+        {
+            "id": "over",
+            "type": "words"
+        },
+        {
+            "id": "names",
+            "type": "words"
+        },
+        {
+            "id": "words",
+            "type": "words"
+        },
+        {
+            "id": "media",
+            "type": "media"
+        }
+    ],
+    "tones": {
+        "watch": {
+            "cover": "#5b3c10",
+            "caption": "#22295f",
+            "left": "#22295f"
+        }
+    },
+    "play": {
+        "from": [
+            0.3,
+            0.3,
+            0.4,
+            0.3
+        ],
+        "after": 1900,
+        "sound": "watch"
+    },
+    "scene": {
+        "film": {
+            "aspect": {
+                "portrait": 0.5,
+                "landscape": 1.7778
+            },
+            "width": {
+                "portrait": 720,
+                "landscape": 1440
+            },
+            "photo": {
+                "field": "media",
+                "face": "settled",
+                "on": [
+                    0,
+                    0,
+                    1,
+                    1
+                ],
+                "shape": "round"
+            }
+        },
+        "focus": {
+            "portrait": [
+                0.04,
+                0.02,
+                0.92,
+                0.94
+            ],
+            "landscape": [
+                0.07,
+                0.03,
+                0.86,
+                0.94
+            ]
+        },
+        "slots": {
+            "cover": {
+                "pose": "closed",
+                "face": "closed",
+                "on": [
+                    0.02,
+                    0.04,
+                    0.96,
+                    0.92
+                ],
+                "lines": [
+                    {
+                        "text": "{title}",
+                        "style": "title"
+                    }
+                ]
+            },
+            "caption": {
+                "pose": "settled",
+                "face": "caption",
+                "on": [
+                    0,
+                    0.02,
+                    1,
+                    0.96
+                ],
+                "lines": [
+                    {
+                        "text": "{caption}",
+                        "style": "tag"
+                    }
+                ]
+            }
+        }
+    }
+}

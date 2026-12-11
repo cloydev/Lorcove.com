@@ -1,0 +1,614 @@
+{
+    "id": "midnight-glow",
+    "version": 1,
+    "name": "Midnight Glow",
+    "occasion": "newyear",
+    "access": "free",
+    "summary": "A paper lantern is lit on a quiet bay, turns to show your greeting, and fireworks open in the sky and the water.",
+    "coverEyebrow": "A New Year greeting",
+    "ctaWho": [
+        "for {recipient}",
+        "from {sender}"
+    ],
+    "srTitle": "A New Year greeting from {sender|a friend}",
+    "slugPatterns": [
+        "{recipient}-from-{sender}",
+        "For-{recipient}",
+        "From-{sender}"
+    ],
+    "fields": [
+        {
+            "id": "recipient",
+            "type": "text",
+            "label": "To (their name)",
+            "placeholder": "Their name",
+            "maxLength": 40,
+            "tier": "premium",
+            "group": "names",
+            "hint": "Optional. Leave it empty to greet everyone."
+        },
+        {
+            "id": "sender",
+            "type": "text",
+            "label": "Your name",
+            "placeholder": "Name or nickname",
+            "maxLength": 40,
+            "tier": "free",
+            "group": "names",
+            "required": true
+        },
+        {
+            "id": "greeting",
+            "type": "choice",
+            "label": "Greeting",
+            "tier": "premium",
+            "group": "words",
+            "default": "happy",
+            "choices": [
+                {
+                    "id": "happy",
+                    "label": "Happy New Year!"
+                },
+                {
+                    "id": "manigong",
+                    "label": "Manigong Bagong Taon!"
+                },
+                {
+                    "id": "both",
+                    "label": "Happy New Year & Manigong Bagong Taon"
+                }
+            ]
+        },
+        {
+            "id": "headline",
+            "type": "text",
+            "label": "Your own greeting",
+            "maxLength": 48,
+            "tier": "premium",
+            "group": "words",
+            "overrides": "greeting"
+        },
+        {
+            "id": "message",
+            "type": "textarea",
+            "label": "Message",
+            "maxLength": 420,
+            "tier": "premium",
+            "group": "words",
+            "section": "message",
+            "default": "May the new year meet you gently: calm waters, clear skies and the people you love close by. Salamat for this year together."
+        },
+        {
+            "id": "photo",
+            "type": "media",
+            "label": "Photo or clip",
+            "accept": [
+                "image",
+                "video"
+            ],
+            "tier": "free",
+            "group": "media",
+            "section": "media",
+            "default": {
+                "source": "stock",
+                "id": "photo-lantern"
+            }
+        },
+        {
+            "id": "film",
+            "type": "media",
+            "label": "Video or photo in the watch",
+            "accept": [
+                "video",
+                "image"
+            ],
+            "tier": "free",
+            "group": "media",
+            "section": "film",
+            "default": {
+                "source": "stock",
+                "id": "clip-newyear"
+            }
+        },
+        {
+            "id": "filmCaption",
+            "type": "text",
+            "label": "Words under it",
+            "maxLength": 48,
+            "tier": "premium",
+            "group": "media",
+            "section": "film",
+            "default": ""
+        },
+        {
+            "id": "gallery",
+            "type": "gallery",
+            "label": "Photos",
+            "tier": "free",
+            "group": "media",
+            "section": "gallery",
+            "maxItems": 6,
+            "default": [
+                "photo-lantern",
+                "photo-ribbon",
+                "photo-ornaments"
+            ]
+        },
+        {
+            "id": "music",
+            "type": "audio",
+            "label": "Music",
+            "tier": "premium",
+            "group": "media",
+            "default": {
+                "source": "stock",
+                "id": "music-midnight"
+            }
+        },
+        {
+            "id": "countdown",
+            "type": "countdown",
+            "label": "Count down to",
+            "tier": "premium",
+            "group": "timing",
+            "section": "countdown",
+            "preset": "newyear",
+            "eventLabel": "the New Year"
+        }
+    ],
+    "computed": {
+        "greetingText": {
+            "from": "headline",
+            "fallbackChoice": "greeting"
+        }
+    },
+    "sections": [
+        {
+            "id": "countdown",
+            "label": "Countdown",
+            "default": true,
+            "tier": "premium"
+        },
+        {
+            "id": "message",
+            "label": "Message",
+            "default": true,
+            "tier": "premium"
+        },
+        {
+            "id": "film",
+            "label": "Video",
+            "default": true,
+            "tier": "premium"
+        },
+        {
+            "id": "gallery",
+            "label": "Photos",
+            "default": true,
+            "tier": "premium"
+        },
+        {
+            "id": "media",
+            "label": "Photo or clip",
+            "default": true,
+            "tier": "free"
+        },
+        {
+            "id": "signature",
+            "label": "Signature",
+            "default": true,
+            "tier": "premium"
+        }
+    ],
+    "blocks": [
+        {
+            "id": "film",
+            "type": "film",
+            "section": "film",
+            "field": "film",
+            "or": "photo",
+            "cover": [
+                "{recipient}",
+                "{greetingText}"
+            ],
+            "caption": [
+                "{filmCaption}",
+                "From {sender}"
+            ],
+            "over": [
+                "{greetingText}"
+            ],
+            "names": [
+                "{recipient}",
+                "{greetingText}"
+            ],
+            "lead": [
+                "{greetingText}"
+            ],
+            "words": "message",
+            "alt": "A pocket watch opens, a video is in its lid"
+        },
+        {
+            "id": "countdown",
+            "type": "countdown",
+            "field": "countdown",
+            "section": "countdown",
+            "kicker": "Counting down to {label:countdown}",
+            "arrived": "{greetingText}",
+            "arrivedNote": "The year is here. Thank you for being part of it."
+        },
+        {
+            "id": "message",
+            "type": "message",
+            "section": "message",
+            "title": "{greetingText}",
+            "body": "message",
+            "media": "photo",
+            "mediaSection": "media"
+        },
+        {
+            "id": "gallery",
+            "type": "gallery",
+            "field": "gallery",
+            "section": "gallery",
+            "title": "A year of moments"
+        },
+        {
+            "id": "signature",
+            "type": "signature",
+            "section": "signature",
+            "lead": "With love,",
+            "name": "sender"
+        }
+    ],
+    "sample": {
+        "fields": {
+            "sender": "Alex",
+            "greeting": "happy"
+        }
+    },
+    "find": "new year midnight moon sea bay lantern fireworks violet purple",
+    "art": {
+        "dir": "midnight-glow",
+        "tint": "#5a46c0",
+        "stageBg": "#120c38",
+        "stageInk": "#f0eaff",
+        "alt": "A glowing paper lantern on a moonlit violet bay",
+        "galleryAlt": "A paper lantern on a moonlit bay with fireworks"
+    },
+    "typography": [
+        {
+            "id": "wide",
+            "label": "Wide",
+            "tier": "free",
+            "display": "Lorcove Wide",
+            "text": "Google Sans Flex",
+            "weight": 300,
+            "track": 0.03,
+            "size": 0.72,
+            "caps": true
+        },
+        {
+            "id": "classic",
+            "label": "Classic",
+            "tier": "premium",
+            "display": "Instrument Serif",
+            "text": "Google Sans Flex",
+            "weight": 400,
+            "track": -0.018,
+            "size": 1.12
+        },
+        {
+            "id": "script",
+            "label": "Hand script",
+            "tier": "premium",
+            "display": "Great Vibes",
+            "text": "Google Sans Flex",
+            "weight": 400,
+            "track": 0,
+            "size": 1.2
+        }
+    ],
+    "palettes": [
+        {
+            "id": "violet",
+            "label": "Violet night",
+            "tier": "free",
+            "swatch": [
+                "#120c38",
+                "#b39bff"
+            ],
+            "vars": {
+                "--bg": "#110b36",
+                "--bg2": "#1f1559",
+                "--surface": "#fdf6e8",
+                "--ink": "#241a54",
+                "--muted": "#655b8d",
+                "--accent": "#6c45d6",
+                "--on-bg": "#f0eaff",
+                "--on-bg-muted": "#bbb0e8",
+                "--glow": "#ffd08a"
+            }
+        },
+        {
+            "id": "gold",
+            "label": "Midnight gold",
+            "tier": "premium",
+            "swatch": [
+                "#17111f",
+                "#c79a3e"
+            ],
+            "vars": {
+                "--bg": "#17111f",
+                "--bg2": "#2b2036",
+                "--surface": "#fdf6e8",
+                "--ink": "#33260f",
+                "--muted": "#7c6b4c",
+                "--accent": "#9a6c14",
+                "--on-bg": "#fbf0d8",
+                "--on-bg-muted": "#cdbd9c",
+                "--glow": "#ffd08a"
+            }
+        },
+        {
+            "id": "dawn",
+            "label": "First dawn",
+            "tier": "premium",
+            "swatch": [
+                "#fde7e2",
+                "#c2517a"
+            ],
+            "vars": {
+                "--bg": "#fff0ec",
+                "--bg2": "#f9d9dd",
+                "--surface": "#ffffff",
+                "--ink": "#43203b",
+                "--muted": "#84607a",
+                "--accent": "#b03f6a",
+                "--on-bg": "#43203b",
+                "--on-bg-muted": "#84607a",
+                "--glow": "#ffc48f"
+            }
+        }
+    ],
+    "effects": [
+        {
+            "id": "lamps",
+            "label": "Lights on the shore",
+            "default": true,
+            "tier": "premium"
+        },
+        {
+            "id": "fireworks",
+            "label": "Soft fireworks",
+            "default": true,
+            "tier": "premium"
+        },
+        {
+            "id": "finale",
+            "label": "Midnight finale",
+            "default": false,
+            "tier": "studio"
+        }
+    ],
+    "decor": [],
+    "variants": [],
+    "scene": {
+        "film": {
+            "aspect": {
+                "portrait": 0.5,
+                "landscape": 1.7778
+            },
+            "width": {
+                "portrait": 720,
+                "landscape": 1440
+            }
+        },
+        "focus": {
+            "portrait": [
+                0.06,
+                0.14,
+                0.88,
+                0.64
+            ],
+            "landscape": [
+                0.33,
+                0.18,
+                0.34,
+                0.68
+            ]
+        },
+        "slots": {
+            "cover": {
+                "pose": "closed",
+                "tone": "paper",
+                "on": [
+                    0,
+                    0,
+                    1,
+                    1
+                ],
+                "lines": [
+                    {
+                        "text": "{coverEyebrow}",
+                        "style": "eyebrow"
+                    },
+                    {
+                        "text": "{year:countdown}",
+                        "style": "year"
+                    },
+                    {
+                        "text": "for {recipient}",
+                        "style": "sign",
+                        "requires": "recipient"
+                    },
+                    {
+                        "text": "from {sender}",
+                        "style": "sign",
+                        "requires": "sender",
+                        "unless": "recipient"
+                    }
+                ]
+            },
+            "card": {
+                "pose": "settled",
+                "tone": "paper",
+                "on": [
+                    0,
+                    0,
+                    1,
+                    1
+                ],
+                "lines": [
+                    {
+                        "text": "{greetingText}",
+                        "style": "eyebrow"
+                    },
+                    {
+                        "text": "{year:countdown}",
+                        "style": "year"
+                    },
+                    {
+                        "text": "for {recipient}",
+                        "style": "sign",
+                        "requires": "recipient"
+                    },
+                    {
+                        "text": "from {sender}",
+                        "style": "sign",
+                        "requires": "sender"
+                    }
+                ]
+            }
+        },
+        "anchors": {
+            "heart": {
+                "portrait": [
+                    0.5,
+                    0.4
+                ],
+                "landscape": [
+                    0.5,
+                    0.4
+                ]
+            }
+        },
+        "ambient": {
+            "particles": [
+                {
+                    "kind": "lamps",
+                    "effect": "lamps",
+                    "color": "255,206,130"
+                },
+                {
+                    "kind": "finale",
+                    "effect": "finale",
+                    "zones": {
+                        "portrait": [
+                            [
+                                0.3,
+                                0.07,
+                                0.6,
+                                0.16
+                            ]
+                        ],
+                        "landscape": [
+                            [
+                                0.06,
+                                0.06,
+                                0.22,
+                                0.26
+                            ],
+                            [
+                                0.72,
+                                0.06,
+                                0.22,
+                                0.26
+                            ]
+                        ]
+                    },
+                    "colors": [
+                        "255,216,160",
+                        "255,170,206",
+                        "180,164,255",
+                        "160,226,255"
+                    ]
+                }
+            ],
+            "fireworks": {
+                "effect": "fireworks",
+                "every": [
+                    4,
+                    8
+                ],
+                "zones": {
+                    "portrait": [
+                        [
+                            0.34,
+                            0.08,
+                            0.54,
+                            0.14
+                        ]
+                    ],
+                    "landscape": [
+                        [
+                            0.06,
+                            0.08,
+                            0.2,
+                            0.24
+                        ],
+                        [
+                            0.74,
+                            0.08,
+                            0.2,
+                            0.24
+                        ]
+                    ]
+                },
+                "colors": [
+                    "255,216,160",
+                    "255,170,206",
+                    "180,164,255"
+                ]
+            }
+        }
+    },
+    "quick": [
+        {
+            "field": "sender",
+            "label": "Your name",
+            "placeholder": "Your name"
+        }
+    ],
+    "story": {
+        "look": "watch",
+        "paper": "night",
+        "pages": {
+            "countdown": {
+                "open": "gates",
+                "air": "sparkle",
+                "burst": "sparkle"
+            },
+            "message": {
+                "open": "glow",
+                "air": "lanterns",
+                "burst": "none"
+            },
+            "film": {
+                "open": "book",
+                "air": "sparkle",
+                "burst": "stars"
+            },
+            "gallery": {
+                "open": "windows",
+                "air": "lights",
+                "burst": "none"
+            },
+            "signature": {
+                "open": "neon",
+                "air": "sparkle",
+                "burst": "fireworks"
+            }
+        }
+    }
+}

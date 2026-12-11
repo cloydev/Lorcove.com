@@ -1,0 +1,33 @@
+Website Name: Lorcove.com 
+
+Home: cards or what kind of professional design of containers like the shape of container the design of each container is premium but smooth. custom container design of templates when user click it will show the preview of page which is automatic play and scroll with sound and a button create. then in creating own, is like user fill Name, and others and a preview button if user doesn't still not see the preview or not save.
+
+About: Digital Wedding Invitation, Digital Christening invitation, Happy Birthday Greetings, Merry Christmas Greetings(countdown), Happy New Year Greetings, both Happy new year/ christmas and others greetings.
+
+Free Templates: which is user can only change the Name, Image/video for picking a image or video is there only limited and other is for subscribe users like when user click the locked image or video it will show the modal of our subsriptions and create a copyble link and show that saved template when other user click the link.
+
+Subscription Templates: user can use features all video, image, can edit effects, edit all texts, designs everything in template, he can remove it or uncheck and will not show after user click link, can upload own background music.
+
+Subscription Templates: log in users only Editable template(Name, Date, Venue, Image, Video, Effects, Animation, and other that suitable for subscription user with preview), can save draft but lock after subscription end. 
+
+Design: every templates are different design of opening, and different effects, different default template designs. make sure that i will amaze the design, better than other digital designers, they use canva but our is our customize image generated layer by layer but if Claude ai can make a realistic fabric animation and other realistic animations like real moving 3d or as in realistic design, that why i put subscription to customize each app opening design and other effects, animations everything. make it perfect for mobile design you can search deeply in web so that it makes more advance and more amazing designs.
+
+Functions: professional thinking of functions, workflow, connectivity, perfectly accurated integrated functions.
+
+Integrations and API: direct ads, google log in, and other needed in our website.
+
+Performance: make sure it built our site with responsive and no delays, even though low end version of device, like very smooth and fast but the design is premium.
+
+Connectivity(database): Connect the dashboard to C:\xampp\htdocs\_public_html which is the waizearn dashboard but make that our lorcove dashboard inside the waizearn dashboard. give me a short prompt for agent inside the hostinger to make the lorcove.com and waizearn.com database.
+
+Subscriber Feature(unlock premium features): free trial week/7days, $1.99 month offer for freshmen user countdown 5 days. original subscription price is 1$ for week, $3.99 month. it show 4 cards which is other 2 cards is more premium features like unlock more effects, and their auto repayment. display a like 20% off for promo.
+
+custom client inquire: up to $250 up depend on client request and design good for one year. user fill up and send and out system automatically send in our email. contact@lorcove.com or directly go to facebook page for inquire.
+
+Websearch: Integrations, designs, Facebook messenger, Instagram, and other social media, API, realistic animation, think of professional agent, claude ai, and other need to deep research to make this site perfectly.
+
+display contact@lorcove.com for inquire. design a reply of system using the email, in dashboard add a log in for our business email to make it functions accurately.
+
+add a sponsored everywhere but make sure it suitable where you place it. Sponsored by WaizEarn.com, add a promotion for waizearn.com and the logo and total amount of earned. you can generate image for this by giving me a prompt with attached logo of waizearn and his apps logos.
+
+example vision: like it showing instructions in a visual and not a read text. 

@@ -1,0 +1,123 @@
+{
+    "id": "scene-capiz",
+    "alt": "A capiz window with the light of the house behind it",
+    "table": "#10312c",
+    "fields": [
+        {
+            "id": "title",
+            "type": "words"
+        },
+        {
+            "id": "caption",
+            "type": "words"
+        },
+        {
+            "id": "lead",
+            "type": "words"
+        },
+        {
+            "id": "over",
+            "type": "words"
+        },
+        {
+            "id": "names",
+            "type": "words"
+        },
+        {
+            "id": "words",
+            "type": "words"
+        },
+        {
+            "id": "media",
+            "type": "media"
+        }
+    ],
+    "tones": {
+        "capiz": {
+            "cover": "#f2d28c",
+            "caption": "#ffffff",
+            "left": "#f2d28c"
+        }
+    },
+    "play": {
+        "from": [
+            0.22,
+            0.4,
+            0.56,
+            0.24
+        ],
+        "after": 1150,
+        "sound": "window"
+    },
+    "scene": {
+        "film": {
+            "aspect": {
+                "portrait": 0.5,
+                "landscape": 1.7778
+            },
+            "width": {
+                "portrait": 720,
+                "landscape": 1440
+            },
+            "photo": {
+                "field": "media",
+                "face": "settled",
+                "on": [
+                    0,
+                    0,
+                    1,
+                    1
+                ]
+            }
+        },
+        "focus": {
+            "portrait": [
+                0.04,
+                0.1,
+                0.92,
+                0.76
+            ],
+            "landscape": [
+                0.16,
+                0.02,
+                0.68,
+                0.94
+            ]
+        },
+        "slots": {
+            "cover": {
+                "pose": "always",
+                "face": "label",
+                "on": [
+                    0.02,
+                    0.04,
+                    0.96,
+                    0.92
+                ],
+                "lines": [
+                    {
+                        "text": "{title}",
+                        "style": "tag"
+                    }
+                ]
+            },
+            "caption": {
+                "pose": "settled",
+                "face": "settled",
+                "on": [
+                    0.05,
+                    0.845,
+                    0.9,
+                    0.125
+                ],
+                "lines": [
+                    {
+                        "text": "{caption}",
+                        "style": "name"
+                    }
+                ],
+                "class": "over"
+            }
+        }
+    }
+}

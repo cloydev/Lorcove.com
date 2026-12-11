@@ -1,0 +1,383 @@
+{
+    "id": "know-me-show",
+    "version": 1,
+    "name": "The Know-Me Show",
+    "occasion": "fun",
+    "access": "free",
+    "freePhotos": "each",
+    "ctaWho": [
+        "from {myName}"
+    ],
+    "srTitle": "A surprise from {myName}",
+    "slugPatterns": [
+        "{myName}-&-{yourName}",
+        "{yourName}-&-{myName}",
+        "{myName}",
+        "{yourName}"
+    ],
+    "quick": [
+        {
+            "field": "myName",
+            "label": "Your name",
+            "placeholder": "Your name"
+        },
+        {
+            "field": "yourName",
+            "label": "Their name",
+            "placeholder": "Their name"
+        }
+    ],
+    "computed": {},
+    "sections": [
+        {
+            "id": "reel",
+            "label": "Photo & video reel",
+            "hint": "At the end, your photos and videos play as a reel.",
+            "default": false,
+            "tier": "premium"
+        },
+        {
+            "id": "surprise",
+            "label": "Surprise clip",
+            "hint": "Plays the moment they tap the cover: a greeting, a meme, a dance. Up to 3, one after another, each from where you choose.",
+            "default": false,
+            "tier": "premium"
+        }
+    ],
+    "blocks": [],
+    "palettes": [],
+    "typography": [],
+    "effects": [],
+    "decor": [],
+    "variants": [],
+    "align": "center",
+    "summary": "A TV game show about you, and they are tonight’s contestant. Five questions, fifteen seconds each, two lifelines and a prize. Let’s see how well they really know you.",
+    "coverEyebrow": "Live tonight",
+    "find": "fun game quiz trivia game show tv how well do you know me questions test couple quiz score points lifeline prize certificate girlfriend boyfriend",
+    "art": {
+        "dir": "know-me-show",
+        "tint": "#ff7a2f",
+        "stageBg": "#1d0b26",
+        "stageInk": "#fff6e6",
+        "alt": "A retro TV studio with an arch of bulbs, the show’s logo and their photo on an orange TV",
+        "galleryAlt": "A game show quiz: five questions about the sender, a timer, lifelines and a prize"
+    },
+    "play": {
+        "game": "quiz",
+        "art": []
+    },
+    "fields": [
+        {
+            "id": "myName",
+            "type": "text",
+            "label": "Me",
+            "placeholder": "Your name or nickname",
+            "maxLength": 24,
+            "tier": "free",
+            "group": "names",
+            "required": true,
+            "hint": "Messenger shows “… sent a magic” with your name and your first photo."
+        },
+        {
+            "id": "yourName",
+            "type": "text",
+            "label": "You",
+            "placeholder": "Their name or nickname",
+            "maxLength": 24,
+            "tier": "free",
+            "group": "names",
+            "required": true,
+            "hint": "The one you send it to."
+        },
+        {
+            "id": "q1",
+            "type": "choice",
+            "label": "My comfort food",
+            "tier": "free",
+            "group": "quiz",
+            "default": "chicken",
+            "hint": "Pick your real answers. They have to guess them against the clock.",
+            "choices": [
+                {
+                    "id": "ramen",
+                    "label": "🍜 Ramen"
+                },
+                {
+                    "id": "pizza",
+                    "label": "🍕 Pizza"
+                },
+                {
+                    "id": "chicken",
+                    "label": "🍗 Fried chicken"
+                },
+                {
+                    "id": "icecream",
+                    "label": "🍨 Ice cream"
+                }
+            ]
+        },
+        {
+            "id": "q2",
+            "type": "choice",
+            "label": "When I’m sad, I…",
+            "tier": "free",
+            "group": "quiz",
+            "default": "call",
+            "choices": [
+                {
+                    "id": "sleep",
+                    "label": "😴 Sleep it off"
+                },
+                {
+                    "id": "sweets",
+                    "label": "🍫 Eat something sweet"
+                },
+                {
+                    "id": "songs",
+                    "label": "🎧 Play sad songs"
+                },
+                {
+                    "id": "call",
+                    "label": "📱 Call you"
+                }
+            ]
+        },
+        {
+            "id": "q3",
+            "type": "choice",
+            "label": "My love language",
+            "tier": "free",
+            "group": "quiz",
+            "default": "time",
+            "choices": [
+                {
+                    "id": "words",
+                    "label": "💬 Sweet words"
+                },
+                {
+                    "id": "time",
+                    "label": "⏰ Quality time"
+                },
+                {
+                    "id": "hugs",
+                    "label": "🤗 Hugs and cuddles"
+                },
+                {
+                    "id": "gifts",
+                    "label": "🎁 Little gifts"
+                }
+            ]
+        },
+        {
+            "id": "q4",
+            "type": "choice",
+            "label": "My dream date",
+            "tier": "free",
+            "group": "quiz",
+            "default": "beach",
+            "choices": [
+                {
+                    "id": "beach",
+                    "label": "🏖️ Beach at sunset"
+                },
+                {
+                    "id": "moviein",
+                    "label": "🎬 Movie night in"
+                },
+                {
+                    "id": "dinner",
+                    "label": "🕯️ Candlelit dinner"
+                },
+                {
+                    "id": "trip",
+                    "label": "✈️ A trip somewhere new"
+                }
+            ]
+        },
+        {
+            "id": "q5",
+            "type": "choice",
+            "label": "Who fell first?",
+            "tier": "free",
+            "group": "quiz",
+            "default": "me",
+            "choices": [
+                {
+                    "id": "me",
+                    "label": "🙋 Me"
+                },
+                {
+                    "id": "you",
+                    "label": "👉 You"
+                },
+                {
+                    "id": "same",
+                    "label": "💞 Same time"
+                },
+                {
+                    "id": "still",
+                    "label": "🤔 Still deciding"
+                }
+            ]
+        },
+        {
+            "id": "myPhotos",
+            "type": "gallery",
+            "label": "Photos of me",
+            "tier": "free",
+            "group": "media",
+            "maxItems": 3,
+            "default": [
+                "photo-him-1",
+                "photo-him-2",
+                "photo-him-3"
+            ],
+            "hint": "Up to 3. Your first one is the one that pops up."
+        },
+        {
+            "id": "yourPhotos",
+            "type": "gallery",
+            "label": "Photos of you",
+            "tier": "free",
+            "group": "media",
+            "maxItems": 3,
+            "default": [
+                "photo-her-1",
+                "photo-her-2",
+                "photo-her-3"
+            ],
+            "hint": "Up to 3. They play in the reel at the end, a Premium extra."
+        },
+        {
+            "id": "video1",
+            "type": "media",
+            "label": "Video 1",
+            "accept": [
+                "video"
+            ],
+            "tier": "free",
+            "group": "media",
+            "section": "reel",
+            "default": {
+                "source": "stock",
+                "id": "clip-hilltop-walk"
+            }
+        },
+        {
+            "id": "video2",
+            "type": "media",
+            "label": "Video 2",
+            "accept": [
+                "video"
+            ],
+            "tier": "free",
+            "group": "media",
+            "section": "reel",
+            "default": {
+                "source": "stock",
+                "id": "clip-pillow-fight"
+            }
+        },
+        {
+            "id": "video3",
+            "type": "media",
+            "label": "Video 3",
+            "accept": [
+                "video"
+            ],
+            "tier": "free",
+            "group": "media",
+            "section": "reel",
+            "default": {
+                "source": "stock",
+                "id": "clip-sunset-hands"
+            }
+        },
+        {
+            "id": "clip1",
+            "type": "media",
+            "label": "Surprise clip 1",
+            "accept": [
+                "video"
+            ],
+            "tier": "free",
+            "group": "media",
+            "section": "surprise",
+            "default": {
+                "source": "none"
+            }
+        },
+        {
+            "id": "clip2",
+            "type": "media",
+            "label": "Surprise clip 2",
+            "accept": [
+                "video"
+            ],
+            "tier": "free",
+            "group": "media",
+            "section": "surprise",
+            "default": {
+                "source": "none"
+            }
+        },
+        {
+            "id": "clip3",
+            "type": "media",
+            "label": "Surprise clip 3",
+            "accept": [
+                "video"
+            ],
+            "tier": "free",
+            "group": "media",
+            "section": "surprise",
+            "default": {
+                "source": "none"
+            }
+        },
+        {
+            "id": "line1",
+            "label": "What you say first",
+            "maxLength": 48,
+            "default": "Think you know me? Let’s find out.",
+            "type": "text",
+            "tier": "premium",
+            "group": "words"
+        },
+        {
+            "id": "prize",
+            "label": "The prize",
+            "maxLength": 40,
+            "default": "Dinner on me 🍝",
+            "type": "text",
+            "tier": "premium",
+            "group": "words"
+        },
+        {
+            "id": "message",
+            "type": "textarea",
+            "label": "Last words",
+            "maxLength": 200,
+            "default": "Whatever you scored, you’re still my favorite contestant.\nRematch tomorrow? 😘",
+            "tier": "premium",
+            "group": "words"
+        },
+        {
+            "id": "music",
+            "type": "audio",
+            "label": "Music",
+            "tier": "premium",
+            "group": "media",
+            "default": {
+                "source": "stock",
+                "id": "music-gameshow"
+            }
+        }
+    ],
+    "sample": {
+        "fields": {
+            "myName": "Paolo",
+            "yourName": "Bea"
+        }
+    }
+}
