@@ -1,0 +1,246 @@
+{
+    "id": "kilig-knockout",
+    "version": 1,
+    "name": "Kilig Knockout",
+    "occasion": "fun",
+    "access": "free",
+    "freePhotos": "each",
+    "ctaWho": [
+        "from {myName}"
+    ],
+    "srTitle": "A surprise from {myName}",
+    "slugPatterns": [
+        "{myName}-&-{yourName}",
+        "{yourName}-&-{myName}",
+        "{myName}",
+        "{yourName}"
+    ],
+    "quick": [
+        {
+            "field": "myName",
+            "label": "Your name",
+            "placeholder": "Your name"
+        },
+        {
+            "field": "yourName",
+            "label": "Their name",
+            "placeholder": "Their name"
+        }
+    ],
+    "computed": {},
+    "sections": [
+        {
+            "id": "reel",
+            "label": "Photo & video reel",
+            "hint": "At the end, your photos and videos play as a reel.",
+            "default": false,
+            "tier": "premium"
+        },
+        {
+            "id": "surprise",
+            "label": "Surprise clip",
+            "hint": "Plays the moment they tap the cover: a greeting, a meme, a dance. Up to 3, one after another, each from where you choose.",
+            "default": false,
+            "tier": "premium"
+        }
+    ],
+    "blocks": [],
+    "palettes": [],
+    "typography": [],
+    "effects": [],
+    "decor": [],
+    "variants": [],
+    "align": "center",
+    "summary": "Her corner, his corner, three rounds. Tap to punch, dodge the pinch, save up for the kiss attack. The loser pays up.",
+    "coverEyebrow": "Tonight’s main event",
+    "find": "fun game fight boxing punch battle couple versus arena kiss rounds winner loser treat",
+    "art": {
+        "dir": "kilig-knockout",
+        "tint": "#ff4d6d",
+        "stageBg": "#07070b",
+        "stageInk": "#ffffff",
+        "alt": "A fight poster: her corner against his corner",
+        "galleryAlt": "A boxing game with her photo against his photo"
+    },
+    "play": {
+        "game": "knockout",
+        "art": [
+            "ring--portrait--720.webp",
+            "ring--landscape--1600.webp"
+        ]
+    },
+    "fields": [
+        {
+            "id": "myName",
+            "type": "text",
+            "label": "Me",
+            "placeholder": "Your name or nickname",
+            "maxLength": 24,
+            "tier": "free",
+            "group": "names",
+            "required": true,
+            "hint": "Messenger shows “… sent a magic” with your name and your first photo."
+        },
+        {
+            "id": "yourName",
+            "type": "text",
+            "label": "You",
+            "placeholder": "Their name or nickname",
+            "maxLength": 24,
+            "tier": "free",
+            "group": "names",
+            "required": true,
+            "hint": "The one you send it to."
+        },
+        {
+            "id": "myPhotos",
+            "type": "gallery",
+            "label": "Photos of me",
+            "tier": "free",
+            "group": "media",
+            "maxItems": 3,
+            "default": [
+                "photo-him-1",
+                "photo-him-2",
+                "photo-him-3"
+            ],
+            "hint": "Up to 3. Your first one fights in the blue corner."
+        },
+        {
+            "id": "yourPhotos",
+            "type": "gallery",
+            "label": "Photos of you",
+            "tier": "free",
+            "group": "media",
+            "maxItems": 3,
+            "default": [
+                "photo-her-1",
+                "photo-her-2",
+                "photo-her-3"
+            ],
+            "hint": "Up to 3. Their first one fights in the red corner."
+        },
+        {
+            "id": "video1",
+            "type": "media",
+            "label": "Video 1",
+            "accept": [
+                "video"
+            ],
+            "tier": "free",
+            "group": "media",
+            "section": "reel",
+            "default": {
+                "source": "stock",
+                "id": "clip-pillow-fight"
+            }
+        },
+        {
+            "id": "video2",
+            "type": "media",
+            "label": "Video 2",
+            "accept": [
+                "video"
+            ],
+            "tier": "free",
+            "group": "media",
+            "section": "reel",
+            "default": {
+                "source": "stock",
+                "id": "clip-beach-sunset"
+            }
+        },
+        {
+            "id": "video3",
+            "type": "media",
+            "label": "Video 3",
+            "accept": [
+                "video"
+            ],
+            "tier": "free",
+            "group": "media",
+            "section": "reel",
+            "default": {
+                "source": "stock",
+                "id": "clip-hilltop-walk"
+            }
+        },
+        {
+            "id": "clip1",
+            "type": "media",
+            "label": "Surprise clip 1",
+            "accept": [
+                "video"
+            ],
+            "tier": "free",
+            "group": "media",
+            "section": "surprise",
+            "default": {
+                "source": "none"
+            }
+        },
+        {
+            "id": "clip2",
+            "type": "media",
+            "label": "Surprise clip 2",
+            "accept": [
+                "video"
+            ],
+            "tier": "free",
+            "group": "media",
+            "section": "surprise",
+            "default": {
+                "source": "none"
+            }
+        },
+        {
+            "id": "clip3",
+            "type": "media",
+            "label": "Surprise clip 3",
+            "accept": [
+                "video"
+            ],
+            "tier": "free",
+            "group": "media",
+            "section": "surprise",
+            "default": {
+                "source": "none"
+            }
+        },
+        {
+            "id": "prize",
+            "label": "The loser has to…",
+            "maxLength": 40,
+            "default": "buy the milk tea 🧋",
+            "type": "text",
+            "tier": "premium",
+            "group": "words"
+        },
+        {
+            "id": "message",
+            "type": "textarea",
+            "label": "After the fight",
+            "maxLength": 200,
+            "default": "Win or lose, you still get me. Rematch tonight?",
+            "tier": "premium",
+            "group": "words"
+        },
+        {
+            "id": "music",
+            "type": "audio",
+            "label": "Music",
+            "tier": "premium",
+            "group": "media",
+            "default": {
+                "source": "stock",
+                "id": "music-arena"
+            }
+        }
+    ],
+    "sample": {
+        "fields": {
+            "myName": "Paolo",
+            "yourName": "Bea"
+        }
+    }
+}

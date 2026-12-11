@@ -1,0 +1,354 @@
+{
+    "id": "pareho-tayo",
+    "version": 1,
+    "name": "Pareho Tayo?",
+    "occasion": "fun",
+    "access": "free",
+    "freePhotos": "each",
+    "ctaWho": [
+        "from {myName}"
+    ],
+    "srTitle": "A game show from {myName}",
+    "slugPatterns": [
+        "{myName}-&-{yourName}",
+        "{yourName}-&-{myName}",
+        "{myName}",
+        "{yourName}"
+    ],
+    "quick": [
+        {
+            "field": "myName",
+            "label": "Your name",
+            "placeholder": "Your name"
+        },
+        {
+            "field": "yourName",
+            "label": "Their name",
+            "placeholder": "Their name"
+        }
+    ],
+    "computed": [],
+    "sections": [
+        {
+            "id": "reel",
+            "label": "Photo & video reel",
+            "hint": "At the end, your photos and videos play as a reel.",
+            "default": false,
+            "tier": "premium"
+        },
+        {
+            "id": "surprise",
+            "label": "Surprise clip",
+            "hint": "Plays the moment they tap the cover: a greeting, a meme, a dance. Up to 3, one after another, each from where you choose.",
+            "default": false,
+            "tier": "premium"
+        }
+    ],
+    "blocks": [],
+    "palettes": [],
+    "typography": [],
+    "effects": [],
+    "decor": [],
+    "variants": [],
+    "align": "center",
+    "summary": "A game show for two that you can play live, each on your own phone: six this-or-that questions (adobo or sinigang? gala or tulog?) answered at the same time, a heart for every match, then Hila!, a tug of war by tapping, and a compatibility meter. Sent as a plain link, they play against the answers you saved.",
+    "coverEyebrow": "A live game show for two",
+    "find": "fun game live play together sabay two player multiplayer pareho tayo same this or that compatibility tug of war hila game show couple barkada bestfriend jowa kilig quiz adobo sinigang",
+    "art": {
+        "dir": "pareho-tayo",
+        "tint": "#ff2d87",
+        "stageBg": "#16052b",
+        "stageInk": "#ffffff",
+        "alt": "A game-show studio with a marquee sign that says Pareho Tayo? and two podiums",
+        "galleryAlt": "A game-show stage with two podiums"
+    },
+    "play": {
+        "game": "pareho",
+        "live": true,
+        "art": []
+    },
+    "fields": [
+        {
+            "id": "myName",
+            "type": "text",
+            "label": "Me",
+            "placeholder": "Your name or nickname",
+            "maxLength": 24,
+            "tier": "free",
+            "group": "names",
+            "required": true,
+            "hint": "Messenger shows “… sent a magic” with your name and your first photo."
+        },
+        {
+            "id": "yourName",
+            "type": "text",
+            "label": "You",
+            "placeholder": "Their name or nickname",
+            "maxLength": 24,
+            "tier": "free",
+            "group": "names",
+            "required": true,
+            "hint": "The one you play with."
+        },
+        {
+            "id": "q1",
+            "type": "choice",
+            "label": "Adobo o sinigang?",
+            "tier": "free",
+            "group": "quiz",
+            "default": "adobo",
+            "hint": "Your real answers. They answer the same six (live, at the same time as you) and every match lights a heart.",
+            "choices": [
+                {
+                    "id": "adobo",
+                    "label": "🍗 Adobo"
+                },
+                {
+                    "id": "sinigang",
+                    "label": "🍲 Sinigang"
+                }
+            ]
+        },
+        {
+            "id": "q2",
+            "type": "choice",
+            "label": "Weekend natin?",
+            "tier": "free",
+            "group": "quiz",
+            "default": "gala",
+            "choices": [
+                {
+                    "id": "gala",
+                    "label": "🏝️ Gala"
+                },
+                {
+                    "id": "tulog",
+                    "label": "😴 Tulog maghapon"
+                }
+            ]
+        },
+        {
+            "id": "q3",
+            "type": "choice",
+            "label": "Chat o tawag?",
+            "tier": "free",
+            "group": "quiz",
+            "default": "tawag",
+            "choices": [
+                {
+                    "id": "chat",
+                    "label": "💬 Chat"
+                },
+                {
+                    "id": "tawag",
+                    "label": "📞 Tawag"
+                }
+            ]
+        },
+        {
+            "id": "q4",
+            "type": "choice",
+            "label": "Pag may tampuhan?",
+            "tier": "free",
+            "group": "quiz",
+            "default": "sorry",
+            "choices": [
+                {
+                    "id": "sorry",
+                    "label": "🥺 Sorry agad"
+                },
+                {
+                    "id": "tampo",
+                    "label": "😤 Tampo muna"
+                }
+            ]
+        },
+        {
+            "id": "q5",
+            "type": "choice",
+            "label": "Sa videoke?",
+            "tier": "free",
+            "group": "quiz",
+            "default": "kanta",
+            "choices": [
+                {
+                    "id": "kanta",
+                    "label": "🎤 Kakanta buong gabi"
+                },
+                {
+                    "id": "palakpak",
+                    "label": "👏 Taga-palakpak lang"
+                }
+            ]
+        },
+        {
+            "id": "q6",
+            "type": "choice",
+            "label": "Sino mas clingy?",
+            "tier": "free",
+            "group": "quiz",
+            "default": "ikaw",
+            "hint": "“Ako” means you. They answer as themselves, so the same person counts as the same answer.",
+            "choices": [
+                {
+                    "id": "ako",
+                    "label": "🙋 Ako"
+                },
+                {
+                    "id": "ikaw",
+                    "label": "👉 Ikaw"
+                }
+            ]
+        },
+        {
+            "id": "myPhotos",
+            "type": "gallery",
+            "label": "Photos of me",
+            "tier": "free",
+            "group": "media",
+            "maxItems": 3,
+            "default": [
+                "photo-him-1",
+                "photo-him-2",
+                "photo-him-3"
+            ],
+            "hint": "Up to 3. The first one is on the blue podium."
+        },
+        {
+            "id": "yourPhotos",
+            "type": "gallery",
+            "label": "Photos of you",
+            "tier": "free",
+            "group": "media",
+            "maxItems": 3,
+            "default": [
+                "photo-her-1",
+                "photo-her-2",
+                "photo-her-3"
+            ],
+            "hint": "Up to 3. The first one is on the pink podium."
+        },
+        {
+            "id": "video1",
+            "type": "media",
+            "label": "Video 1",
+            "accept": [
+                "video"
+            ],
+            "tier": "free",
+            "group": "media",
+            "section": "reel",
+            "default": {
+                "source": "stock",
+                "id": "clip-hilltop-walk"
+            }
+        },
+        {
+            "id": "video2",
+            "type": "media",
+            "label": "Video 2",
+            "accept": [
+                "video"
+            ],
+            "tier": "free",
+            "group": "media",
+            "section": "reel",
+            "default": {
+                "source": "stock",
+                "id": "clip-pillow-fight"
+            }
+        },
+        {
+            "id": "video3",
+            "type": "media",
+            "label": "Video 3",
+            "accept": [
+                "video"
+            ],
+            "tier": "free",
+            "group": "media",
+            "section": "reel",
+            "default": {
+                "source": "stock",
+                "id": "clip-sunset-hands"
+            }
+        },
+        {
+            "id": "clip1",
+            "type": "media",
+            "label": "Surprise clip 1",
+            "accept": [
+                "video"
+            ],
+            "tier": "free",
+            "group": "media",
+            "section": "surprise",
+            "default": {
+                "source": "none"
+            }
+        },
+        {
+            "id": "clip2",
+            "type": "media",
+            "label": "Surprise clip 2",
+            "accept": [
+                "video"
+            ],
+            "tier": "free",
+            "group": "media",
+            "section": "surprise",
+            "default": {
+                "source": "none"
+            }
+        },
+        {
+            "id": "clip3",
+            "type": "media",
+            "label": "Surprise clip 3",
+            "accept": [
+                "video"
+            ],
+            "tier": "free",
+            "group": "media",
+            "section": "surprise",
+            "default": {
+                "source": "none"
+            }
+        },
+        {
+            "id": "line1",
+            "type": "text",
+            "label": "What the host says first",
+            "maxLength": 80,
+            "default": "Anim na tanong. Sabay tayong sasagot. Bawat pareho, may puso! 💞",
+            "tier": "premium",
+            "group": "words"
+        },
+        {
+            "id": "message",
+            "type": "textarea",
+            "label": "Last words",
+            "maxLength": 200,
+            "default": "Magkaiba man tayo minsan,\nikaw pa rin ang gusto kong kalaro. 🎮💞",
+            "tier": "premium",
+            "group": "words"
+        },
+        {
+            "id": "music",
+            "type": "audio",
+            "label": "Music",
+            "tier": "premium",
+            "group": "media",
+            "default": {
+                "source": "stock",
+                "id": "music-showtime"
+            }
+        }
+    ],
+    "sample": {
+        "fields": {
+            "myName": "Paolo",
+            "yourName": "Bea"
+        }
+    }
+}

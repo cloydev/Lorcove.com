@@ -1,0 +1,228 @@
+{
+    "id": "videoke-para-sayo",
+    "version": 1,
+    "name": "Videoke Para Sa’yo",
+    "occasion": "fun",
+    "access": "free",
+    "freePhotos": "each",
+    "ctaWho": [
+        "from {myName}"
+    ],
+    "srTitle": "A song from {myName}",
+    "slugPatterns": [
+        "{myName}-&-{yourName}",
+        "{yourName}-&-{myName}",
+        "{myName}",
+        "{yourName}"
+    ],
+    "quick": [
+        {
+            "field": "myName",
+            "label": "Your name",
+            "placeholder": "Your name"
+        },
+        {
+            "field": "yourName",
+            "label": "Their name",
+            "placeholder": "Their name"
+        }
+    ],
+    "computed": [],
+    "sections": [
+        {
+            "id": "reel",
+            "label": "Photo & video reel",
+            "hint": "At the end, your photos and videos play as a reel.",
+            "default": false,
+            "tier": "premium"
+        }
+    ],
+    "blocks": [],
+    "palettes": [],
+    "typography": [],
+    "effects": [],
+    "decor": [],
+    "variants": [],
+    "align": "center",
+    "summary": "A videoke machine with a song reserved for them: they dial 143, the TV wakes, and you sing: your own clip, from the second you choose, or your photos as the music video. Your dedication lights up like karaoke lyrics while they clap, swoon or call it sintunado, and the scoring screen lands on 87… then, after a recount, 100.",
+    "coverEyebrow": "A song reserved for you",
+    "find": "fun game videoke karaoke sing song serenade i have sing for you kanta harana 143 i love you score 100 perfect sintunado birthday couple jowa meme funny kilig",
+    "art": {
+        "dir": "videoke-para-sayo",
+        "tint": "#ffd23f",
+        "stageBg": "#1c0b2e",
+        "stageInk": "#ffffff",
+        "alt": "A videoke TV on its blue screen with song number 143 and the singer’s photo",
+        "galleryAlt": "A videoke machine at a party with a song reserved"
+    },
+    "play": {
+        "game": "videoke",
+        "art": []
+    },
+    "fields": [
+        {
+            "id": "myName",
+            "type": "text",
+            "label": "Me",
+            "placeholder": "Your name or nickname",
+            "maxLength": 24,
+            "tier": "free",
+            "group": "names",
+            "required": true,
+            "hint": "Messenger shows “… sent a magic” with your name and your first photo."
+        },
+        {
+            "id": "yourName",
+            "type": "text",
+            "label": "You",
+            "placeholder": "Their name or nickname",
+            "maxLength": 24,
+            "tier": "free",
+            "group": "names",
+            "required": true,
+            "hint": "The one you sing for."
+        },
+        {
+            "id": "song",
+            "type": "text",
+            "label": "The song",
+            "placeholder": "Kanta Para Sa’yo",
+            "maxLength": 40,
+            "tier": "free",
+            "group": "names",
+            "hint": "Its title shows on the TV, like the machine’s song list."
+        },
+        {
+            "id": "serenade",
+            "type": "media",
+            "label": "Your clip (you, singing)",
+            "accept": [
+                "video"
+            ],
+            "tier": "free",
+            "group": "media",
+            "default": {
+                "source": "none"
+            },
+            "hint": "Optional. It plays inside the TV; choose where it starts to skip the intro. Without one, your photos are the music video."
+        },
+        {
+            "id": "myPhotos",
+            "type": "gallery",
+            "label": "Photos of me",
+            "tier": "free",
+            "group": "media",
+            "maxItems": 3,
+            "default": [
+                "photo-him-1",
+                "photo-him-2",
+                "photo-him-3"
+            ],
+            "hint": "Up to 3. Your first one is beside the TV on the cover."
+        },
+        {
+            "id": "yourPhotos",
+            "type": "gallery",
+            "label": "Photos of you",
+            "tier": "free",
+            "group": "media",
+            "maxItems": 3,
+            "default": [
+                "photo-her-1",
+                "photo-her-2",
+                "photo-her-3"
+            ],
+            "hint": "Up to 3. They share the music video and the end with yours."
+        },
+        {
+            "id": "video1",
+            "type": "media",
+            "label": "Video 1",
+            "accept": [
+                "video"
+            ],
+            "tier": "free",
+            "group": "media",
+            "section": "reel",
+            "default": {
+                "source": "stock",
+                "id": "clip-night-drive"
+            }
+        },
+        {
+            "id": "video2",
+            "type": "media",
+            "label": "Video 2",
+            "accept": [
+                "video"
+            ],
+            "tier": "free",
+            "group": "media",
+            "section": "reel",
+            "default": {
+                "source": "stock",
+                "id": "clip-hand-in-hand"
+            }
+        },
+        {
+            "id": "video3",
+            "type": "media",
+            "label": "Video 3",
+            "accept": [
+                "video"
+            ],
+            "tier": "free",
+            "group": "media",
+            "section": "reel",
+            "default": {
+                "source": "stock",
+                "id": "clip-pillow-fight"
+            }
+        },
+        {
+            "id": "line1",
+            "type": "text",
+            "label": "Your dedication, line 1",
+            "maxLength": 60,
+            "default": "Hindi ako singer, pero para sa’yo kakanta ako. 🎤",
+            "tier": "premium",
+            "group": "words"
+        },
+        {
+            "id": "line2",
+            "type": "text",
+            "label": "Your dedication, line 2",
+            "maxLength": 60,
+            "default": "Kahit sintunado, buong puso ’to.",
+            "tier": "premium",
+            "group": "words"
+        },
+        {
+            "id": "message",
+            "type": "textarea",
+            "label": "Last words",
+            "maxLength": 200,
+            "default": "Salamat sa pagtitiis sa boses ko.\nEncore? Para sa’yo, kahit kailan. 💖",
+            "tier": "premium",
+            "group": "words"
+        },
+        {
+            "id": "music",
+            "type": "audio",
+            "label": "Music",
+            "tier": "premium",
+            "group": "media",
+            "default": {
+                "source": "stock",
+                "id": "music-videoke"
+            }
+        }
+    ],
+    "sample": {
+        "fields": {
+            "myName": "Paolo",
+            "yourName": "Bea",
+            "song": "Kanta Para Sa’yo"
+        }
+    }
+}

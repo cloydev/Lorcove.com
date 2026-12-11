@@ -1,0 +1,596 @@
+{
+    "id": "ruby-season",
+    "version": 1,
+    "name": "Ruby Season",
+    "occasion": "holidays",
+    "access": "free",
+    "summary": "Christmas and New Year in one greeting: a lit star, glass ornaments and ruby silk, with a countdown for each.",
+    "coverEyebrow": "Season’s greetings",
+    "ctaWho": [
+        "for {recipient}",
+        "from {sender}"
+    ],
+    "srTitle": "Christmas and New Year greetings from {sender|a friend}",
+    "slugPatterns": [
+        "{recipient}-from-{sender}",
+        "For-{recipient}",
+        "From-{sender}"
+    ],
+    "fields": [
+        {
+            "id": "recipient",
+            "type": "text",
+            "label": "To (their name)",
+            "placeholder": "Their name",
+            "maxLength": 40,
+            "tier": "premium",
+            "group": "names",
+            "hint": "Optional. Leave it empty to greet everyone."
+        },
+        {
+            "id": "sender",
+            "type": "text",
+            "label": "Your name",
+            "placeholder": "Name or nickname",
+            "maxLength": 40,
+            "tier": "free",
+            "group": "names",
+            "required": true
+        },
+        {
+            "id": "christmasLine",
+            "type": "choice",
+            "label": "Christmas greeting",
+            "tier": "premium",
+            "group": "holidays",
+            "default": "pasko",
+            "choices": [
+                {
+                    "id": "pasko",
+                    "label": "Maligayang Pasko"
+                },
+                {
+                    "id": "merry",
+                    "label": "Merry Christmas"
+                }
+            ]
+        },
+        {
+            "id": "christmasMessage",
+            "type": "textarea",
+            "label": "Christmas message",
+            "maxLength": 360,
+            "tier": "premium",
+            "group": "holidays",
+            "section": "christmas",
+            "default": "May your Noche Buena be warm and your home full of light."
+        },
+        {
+            "id": "newYearMessage",
+            "type": "textarea",
+            "label": "New Year message",
+            "maxLength": 360,
+            "tier": "premium",
+            "group": "holidays",
+            "section": "newyear",
+            "default": "Here's to a gentle, hopeful new year. Manigong Bagong Taon!"
+        },
+        {
+            "id": "christmasCountdown",
+            "type": "countdown",
+            "label": "Christmas countdown",
+            "tier": "premium",
+            "group": "timing",
+            "section": "christmas",
+            "preset": "christmas",
+            "eventLabel": "Christmas"
+        },
+        {
+            "id": "newYearCountdown",
+            "type": "countdown",
+            "label": "New Year countdown",
+            "tier": "premium",
+            "group": "timing",
+            "section": "newyear",
+            "preset": "newyear",
+            "eventLabel": "the New Year"
+        },
+        {
+            "id": "photo",
+            "type": "media",
+            "label": "Photo or clip",
+            "accept": [
+                "image",
+                "video"
+            ],
+            "tier": "free",
+            "group": "media",
+            "section": "media",
+            "default": {
+                "source": "stock",
+                "id": "photo-ornaments"
+            }
+        },
+        {
+            "id": "film",
+            "type": "media",
+            "label": "Video or photo on the stage",
+            "accept": [
+                "video",
+                "image"
+            ],
+            "tier": "free",
+            "group": "media",
+            "section": "film",
+            "default": {
+                "source": "stock",
+                "id": "clip-christmas"
+            }
+        },
+        {
+            "id": "filmCaption",
+            "type": "text",
+            "label": "Words under it",
+            "maxLength": 48,
+            "tier": "premium",
+            "group": "media",
+            "section": "film",
+            "default": ""
+        },
+        {
+            "id": "gallery",
+            "type": "gallery",
+            "label": "Photos",
+            "tier": "free",
+            "group": "media",
+            "section": "gallery",
+            "maxItems": 6,
+            "default": [
+                "photo-ornaments",
+                "photo-star",
+                "photo-lantern"
+            ]
+        },
+        {
+            "id": "music",
+            "type": "audio",
+            "label": "Music",
+            "tier": "premium",
+            "group": "media",
+            "default": {
+                "source": "stock",
+                "id": "music-noche"
+            }
+        }
+    ],
+    "computed": [],
+    "sections": [
+        {
+            "id": "christmas",
+            "label": "Christmas tab",
+            "default": true,
+            "tier": "premium"
+        },
+        {
+            "id": "newyear",
+            "label": "New Year tab",
+            "default": true,
+            "tier": "premium"
+        },
+        {
+            "id": "film",
+            "label": "Video",
+            "default": true,
+            "tier": "premium"
+        },
+        {
+            "id": "gallery",
+            "label": "Photos",
+            "default": true,
+            "tier": "premium"
+        },
+        {
+            "id": "media",
+            "label": "Photo or clip",
+            "default": true,
+            "tier": "free"
+        },
+        {
+            "id": "signature",
+            "label": "Signature",
+            "default": true,
+            "tier": "premium"
+        }
+    ],
+    "blocks": [
+        {
+            "id": "film",
+            "type": "film",
+            "section": "film",
+            "field": "film",
+            "or": "photo",
+            "cover": [
+                "{recipient}",
+                "{christmasLine}"
+            ],
+            "caption": [
+                "{filmCaption}",
+                "From {sender}"
+            ],
+            "over": [
+                "{christmasLine}"
+            ],
+            "names": [
+                "{recipient}",
+                "{christmasLine}"
+            ],
+            "lead": [
+                "{christmasLine}"
+            ],
+            "words": "christmasMessage",
+            "alt": "A small theatre shows a video"
+        },
+        {
+            "id": "tabs",
+            "type": "tabs",
+            "label": "Holiday greetings",
+            "tabs": [
+                {
+                    "id": "christmas",
+                    "label": "Christmas",
+                    "blocks": [
+                        {
+                            "id": "xmas-count",
+                            "type": "countdown",
+                            "field": "christmasCountdown",
+                            "section": "christmas",
+                            "kicker": "Counting down to Christmas",
+                            "arrived": "{christmasLine}!",
+                            "arrivedNote": "It is Christmas. The New Year tab is still counting."
+                        },
+                        {
+                            "id": "xmas-msg",
+                            "type": "message",
+                            "section": "christmas",
+                            "title": "{christmasLine}",
+                            "body": "christmasMessage",
+                            "media": "photo",
+                            "mediaSection": "media"
+                        }
+                    ]
+                },
+                {
+                    "id": "newyear",
+                    "label": "New Year",
+                    "blocks": [
+                        {
+                            "id": "ny-count",
+                            "type": "countdown",
+                            "field": "newYearCountdown",
+                            "section": "newyear",
+                            "kicker": "Counting down to the New Year",
+                            "arrived": "Happy New Year!",
+                            "arrivedNote": "Manigong Bagong Taon from us."
+                        },
+                        {
+                            "id": "ny-msg",
+                            "type": "message",
+                            "section": "newyear",
+                            "title": "Happy {year:newYearCountdown}",
+                            "body": "newYearMessage"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "gallery",
+            "type": "gallery",
+            "field": "gallery",
+            "section": "gallery",
+            "title": "Season moments"
+        },
+        {
+            "id": "signature",
+            "type": "signature",
+            "section": "signature",
+            "lead": "With love,",
+            "name": "sender"
+        }
+    ],
+    "sample": {
+        "fields": {
+            "sender": "Alex",
+            "christmasLine": "pasko"
+        }
+    },
+    "find": "christmas new year holidays both season ruby red gold ornaments star",
+    "art": {
+        "dir": "ruby-season",
+        "tint": "#a1142f",
+        "stageBg": "#2a040e",
+        "stageInk": "#fbead2",
+        "alt": "A lit capiz star with glass ornaments and ruby silk",
+        "galleryAlt": "A lit star with glass ornaments and a holiday card"
+    },
+    "typography": [
+        {
+            "id": "classic",
+            "label": "Classic",
+            "tier": "free",
+            "display": "Instrument Serif",
+            "text": "Google Sans Flex",
+            "weight": 400,
+            "track": -0.018,
+            "size": 1.12
+        },
+        {
+            "id": "wide",
+            "label": "Wide",
+            "tier": "premium",
+            "display": "Lorcove Wide",
+            "text": "Google Sans Flex",
+            "weight": 300,
+            "track": 0.03,
+            "size": 0.72,
+            "caps": true
+        },
+        {
+            "id": "script",
+            "label": "Hand script",
+            "tier": "premium",
+            "display": "Great Vibes",
+            "text": "Google Sans Flex",
+            "weight": 400,
+            "track": 0,
+            "size": 1.2
+        }
+    ],
+    "palettes": [
+        {
+            "id": "ruby",
+            "label": "Ruby",
+            "tier": "free",
+            "swatch": [
+                "#2c0410",
+                "#ffcf8a"
+            ],
+            "vars": {
+                "--bg": "#2a040e",
+                "--bg2": "#480a1c",
+                "--surface": "#fdf4e6",
+                "--ink": "#3c0a16",
+                "--muted": "#7d4b50",
+                "--accent": "#ab2039",
+                "--on-bg": "#fbead2",
+                "--on-bg-muted": "#dcb4a8",
+                "--glow": "#ffcf8a"
+            }
+        },
+        {
+            "id": "emerald",
+            "label": "Emerald",
+            "tier": "premium",
+            "swatch": [
+                "#04211f",
+                "#e9a23b"
+            ],
+            "vars": {
+                "--bg": "#04211f",
+                "--bg2": "#083a34",
+                "--surface": "#fdf6e6",
+                "--ink": "#12332c",
+                "--muted": "#57705f",
+                "--accent": "#a76a14",
+                "--on-bg": "#f7edd2",
+                "--on-bg-muted": "#b6cdbf",
+                "--glow": "#ffcf7a"
+            }
+        },
+        {
+            "id": "pearl",
+            "label": "Pearl",
+            "tier": "premium",
+            "swatch": [
+                "#f4efe4",
+                "#a8283c"
+            ],
+            "vars": {
+                "--bg": "#f7f1e7",
+                "--bg2": "#ebdfcd",
+                "--surface": "#fffdf8",
+                "--ink": "#3a1c1c",
+                "--muted": "#7f6058",
+                "--accent": "#a3233a",
+                "--on-bg": "#3a1c1c",
+                "--on-bg-muted": "#7f6058",
+                "--glow": "#ffcf8a"
+            }
+        }
+    ],
+    "effects": [
+        {
+            "id": "lamps",
+            "label": "Running lights",
+            "default": true,
+            "tier": "premium"
+        },
+        {
+            "id": "foil",
+            "label": "Gold confetti",
+            "default": true,
+            "tier": "premium"
+        },
+        {
+            "id": "lusis",
+            "label": "Lusis sparklers",
+            "default": false,
+            "tier": "studio"
+        }
+    ],
+    "decor": [],
+    "variants": [],
+    "scene": {
+        "film": {
+            "aspect": {
+                "portrait": 0.5,
+                "landscape": 1.7778
+            },
+            "width": {
+                "portrait": 720,
+                "landscape": 1440
+            }
+        },
+        "focus": {
+            "portrait": [
+                0.09,
+                0.08,
+                0.82,
+                0.78
+            ],
+            "landscape": [
+                0.33,
+                0.05,
+                0.34,
+                0.88
+            ]
+        },
+        "slots": {
+            "cover": {
+                "pose": "closed",
+                "tone": "paper",
+                "on": [
+                    0,
+                    0,
+                    1,
+                    1
+                ],
+                "lines": [
+                    {
+                        "text": "{coverEyebrow}",
+                        "style": "eyebrow"
+                    },
+                    {
+                        "text": "for {recipient}",
+                        "style": "name",
+                        "requires": "recipient"
+                    },
+                    {
+                        "text": "from {sender}",
+                        "style": "name",
+                        "requires": "sender",
+                        "unless": "recipient"
+                    }
+                ]
+            },
+            "card": {
+                "pose": "settled",
+                "tone": "paper",
+                "on": [
+                    0,
+                    0,
+                    1,
+                    1
+                ],
+                "lines": [
+                    {
+                        "text": "{christmasLine}",
+                        "style": "title"
+                    },
+                    {
+                        "text": "and a happy {year:newYearCountdown}",
+                        "style": "eyebrow"
+                    },
+                    {
+                        "text": "with love, {sender}",
+                        "style": "sign",
+                        "requires": "sender"
+                    }
+                ]
+            }
+        },
+        "anchors": {
+            "star": {
+                "portrait": [
+                    0.5,
+                    0.29
+                ],
+                "landscape": [
+                    0.5,
+                    0.31
+                ]
+            }
+        },
+        "ambient": {
+            "particles": [
+                {
+                    "kind": "lamps",
+                    "effect": "lamps",
+                    "color": "255,206,130"
+                },
+                {
+                    "kind": "petals",
+                    "shape": "foil",
+                    "effect": "foil",
+                    "count": 12,
+                    "colors": [
+                        "255,214,140",
+                        "255,236,200"
+                    ]
+                },
+                {
+                    "kind": "lusis",
+                    "effect": "lusis"
+                }
+            ]
+        }
+    },
+    "quick": [
+        {
+            "field": "sender",
+            "label": "Your name",
+            "placeholder": "Your name"
+        }
+    ],
+    "story": {
+        "look": "theatre",
+        "paper": "playbill",
+        "pages": {
+            "xmas-count": {
+                "open": "curtain",
+                "air": "snow",
+                "burst": "sparkle"
+            },
+            "xmas-msg": {
+                "open": "ticket",
+                "air": "snow",
+                "burst": "none"
+            },
+            "ny-count": {
+                "open": "curtain",
+                "air": "sparkle",
+                "burst": "sparkle"
+            },
+            "ny-msg": {
+                "open": "ticket",
+                "air": "fireflies",
+                "burst": "none"
+            },
+            "film": {
+                "open": "book",
+                "air": "lights",
+                "burst": "roses"
+            },
+            "gallery": {
+                "open": "frames",
+                "air": "roses",
+                "burst": "none"
+            },
+            "signature": {
+                "open": "spotlight",
+                "air": "roses",
+                "burst": "roses"
+            }
+        }
+    }
+}

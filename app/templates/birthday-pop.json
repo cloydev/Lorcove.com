@@ -1,0 +1,500 @@
+{
+    "id": "birthday-pop",
+    "version": 1,
+    "name": "Birthday Pop",
+    "occasion": "birthday",
+    "access": "free",
+    "summary": "The lid pops, confetti hangs in the air, and a card with your photo rises out of the box.",
+    "coverEyebrow": "A birthday surprise",
+    "ctaWho": [
+        "for {recipient}",
+        "from {sender}"
+    ],
+    "srTitle": "A birthday greeting for {recipient|you}",
+    "slugPatterns": [
+        "Happy-Birthday-{recipient}",
+        "{recipient}-from-{sender}",
+        "From-{sender}"
+    ],
+    "fields": [
+        {
+            "id": "recipient",
+            "type": "text",
+            "label": "To (their name)",
+            "placeholder": "Their name",
+            "maxLength": 40,
+            "tier": "premium",
+            "group": "names",
+            "hint": "Optional. Without it, the card says who it is from."
+        },
+        {
+            "id": "sender",
+            "type": "text",
+            "label": "Your name",
+            "placeholder": "Name or nickname",
+            "maxLength": 40,
+            "tier": "free",
+            "group": "names",
+            "required": true
+        },
+        {
+            "id": "greeting",
+            "type": "choice",
+            "label": "Greeting",
+            "tier": "premium",
+            "group": "words",
+            "default": "happy",
+            "choices": [
+                {
+                    "id": "happy",
+                    "label": "Happy birthday!"
+                },
+                {
+                    "id": "kaarawan",
+                    "label": "Maligayang kaarawan!"
+                },
+                {
+                    "id": "cheers",
+                    "label": "Cheers to another year!"
+                }
+            ]
+        },
+        {
+            "id": "headline",
+            "type": "text",
+            "label": "Your own greeting",
+            "maxLength": 40,
+            "tier": "premium",
+            "group": "words",
+            "overrides": "greeting"
+        },
+        {
+            "id": "message",
+            "type": "textarea",
+            "label": "Birthday wish",
+            "maxLength": 420,
+            "tier": "premium",
+            "group": "words",
+            "section": "message",
+            "default": "Wishing you a year full of good food, loud laughter and every small joy you deserve. Happy birthday!"
+        },
+        {
+            "id": "photo",
+            "type": "media",
+            "label": "Photo or clip",
+            "accept": [
+                "image",
+                "video"
+            ],
+            "tier": "free",
+            "group": "media",
+            "section": "media",
+            "default": {
+                "source": "none"
+            }
+        },
+        {
+            "id": "film",
+            "type": "media",
+            "label": "Video or photo on the television",
+            "accept": [
+                "video",
+                "image"
+            ],
+            "tier": "free",
+            "group": "media",
+            "section": "film",
+            "default": {
+                "source": "stock",
+                "id": "clip-birthday"
+            }
+        },
+        {
+            "id": "filmCaption",
+            "type": "text",
+            "label": "Words under it",
+            "maxLength": 48,
+            "tier": "premium",
+            "group": "media",
+            "section": "film",
+            "default": ""
+        },
+        {
+            "id": "gallery",
+            "type": "gallery",
+            "label": "Photos",
+            "tier": "free",
+            "group": "media",
+            "section": "gallery",
+            "maxItems": 6,
+            "default": [
+                "photo-parcel",
+                "photo-balloons",
+                "photo-clouds"
+            ]
+        },
+        {
+            "id": "music",
+            "type": "audio",
+            "label": "Music",
+            "tier": "premium",
+            "group": "media",
+            "default": {
+                "source": "stock",
+                "id": "music-parcel"
+            }
+        }
+    ],
+    "computed": {
+        "greetingText": {
+            "from": "headline",
+            "fallbackChoice": "greeting"
+        }
+    },
+    "sections": [
+        {
+            "id": "media",
+            "label": "Photo or clip",
+            "default": true,
+            "tier": "free"
+        },
+        {
+            "id": "message",
+            "label": "Birthday wish",
+            "default": true,
+            "tier": "premium"
+        },
+        {
+            "id": "film",
+            "label": "Video",
+            "default": true,
+            "tier": "premium"
+        },
+        {
+            "id": "gallery",
+            "label": "Photos",
+            "default": true,
+            "tier": "premium"
+        },
+        {
+            "id": "signature",
+            "label": "Signature",
+            "default": true,
+            "tier": "premium"
+        }
+    ],
+    "blocks": [
+        {
+            "id": "film",
+            "type": "film",
+            "section": "film",
+            "field": "film",
+            "or": "photo",
+            "cover": [
+                "{recipient}",
+                "{greetingText}"
+            ],
+            "caption": [
+                "{filmCaption}",
+                "From {sender}"
+            ],
+            "over": [
+                "{greetingText}"
+            ],
+            "names": [
+                "{recipient}",
+                "{greetingText}"
+            ],
+            "lead": [
+                "{greetingText}"
+            ],
+            "words": "message",
+            "alt": "An old television shows a video"
+        },
+        {
+            "id": "message",
+            "type": "message",
+            "section": "message",
+            "title": "{greetingText}",
+            "body": "message"
+        },
+        {
+            "id": "gallery",
+            "type": "gallery",
+            "field": "gallery",
+            "section": "gallery",
+            "title": "Little moments"
+        },
+        {
+            "id": "signature",
+            "type": "signature",
+            "section": "signature",
+            "lead": "With love,",
+            "name": "sender"
+        }
+    ],
+    "sample": {
+        "fields": {
+            "sender": "Alex",
+            "greeting": "happy"
+        }
+    },
+    "find": "birthday gift box confetti balloons party coral photo",
+    "art": {
+        "dir": "birthday-pop",
+        "tint": "#f39a74",
+        "stageBg": "#e58a60",
+        "stageInk": "#3d0d08",
+        "alt": "A gift box with a red bow, balloons and confetti",
+        "galleryAlt": "A birthday card rising out of a gift box with confetti"
+    },
+    "typography": [
+        {
+            "id": "round",
+            "label": "Round",
+            "tier": "free",
+            "display": "Lorcove Round",
+            "text": "Google Sans Flex",
+            "weight": 800,
+            "track": -0.02,
+            "size": 0.98
+        },
+        {
+            "id": "modern",
+            "label": "Modern",
+            "tier": "premium",
+            "display": "Google Sans Flex",
+            "text": "Google Sans Flex",
+            "weight": 700,
+            "track": -0.035
+        },
+        {
+            "id": "script",
+            "label": "Hand script",
+            "tier": "premium",
+            "display": "Great Vibes",
+            "text": "Google Sans Flex",
+            "weight": 400,
+            "track": 0,
+            "size": 1.2
+        }
+    ],
+    "palettes": [
+        {
+            "id": "coral",
+            "label": "Coral",
+            "tier": "free",
+            "swatch": [
+                "#ffd9c8",
+                "#d93a26"
+            ],
+            "vars": {
+                "--bg": "#ffeee6",
+                "--bg2": "#ffd6c5",
+                "--surface": "#ffffff",
+                "--ink": "#4b150f",
+                "--muted": "#8b4d43",
+                "--accent": "#d2351f",
+                "--on-bg": "#4b150f",
+                "--on-bg-muted": "#8b4d43",
+                "--glow": "#ff9474"
+            }
+        },
+        {
+            "id": "mint",
+            "label": "Mint",
+            "tier": "premium",
+            "swatch": [
+                "#dff5ea",
+                "#16845d"
+            ],
+            "vars": {
+                "--bg": "#eafaf2",
+                "--bg2": "#cdefdf",
+                "--surface": "#ffffff",
+                "--ink": "#0e3d2d",
+                "--muted": "#4d7565",
+                "--accent": "#13805a",
+                "--on-bg": "#0e3d2d",
+                "--on-bg-muted": "#4d7565",
+                "--glow": "#7fdcb6"
+            }
+        },
+        {
+            "id": "night",
+            "label": "Party night",
+            "tier": "premium",
+            "swatch": [
+                "#2a0d33",
+                "#ff6f52"
+            ],
+            "vars": {
+                "--bg": "#250b2e",
+                "--bg2": "#3b1247",
+                "--surface": "#fff8f2",
+                "--ink": "#3a1030",
+                "--muted": "#7d5674",
+                "--accent": "#d2351f",
+                "--on-bg": "#ffeee6",
+                "--on-bg-muted": "#dcb8cf",
+                "--glow": "#ff9474"
+            }
+        }
+    ],
+    "effects": [
+        {
+            "id": "foil",
+            "label": "Falling confetti",
+            "default": true,
+            "tier": "premium"
+        },
+        {
+            "id": "balloons",
+            "label": "Rising balloons",
+            "default": false,
+            "tier": "studio"
+        }
+    ],
+    "decor": [],
+    "variants": [],
+    "scene": {
+        "film": {
+            "aspect": {
+                "portrait": 0.5,
+                "landscape": 1.7778
+            },
+            "width": {
+                "portrait": 720,
+                "landscape": 1440
+            },
+            "photo": {
+                "field": "photo",
+                "section": "media",
+                "on": [
+                    0,
+                    0,
+                    1,
+                    0.645
+                ]
+            }
+        },
+        "focus": {
+            "portrait": [
+                0.09,
+                0.07,
+                0.82,
+                0.8
+            ],
+            "landscape": [
+                0.33,
+                0.04,
+                0.34,
+                0.9
+            ]
+        },
+        "slots": {
+            "card": {
+                "pose": "settled",
+                "tone": "paper",
+                "on": [
+                    0.02,
+                    0.12,
+                    0.96,
+                    0.76
+                ],
+                "lines": [
+                    {
+                        "text": "{greetingText}",
+                        "style": "title"
+                    },
+                    {
+                        "text": "{recipient}",
+                        "style": "name",
+                        "requires": "recipient"
+                    },
+                    {
+                        "text": "from {sender}",
+                        "style": "sign",
+                        "requires": "sender"
+                    }
+                ],
+                "rectWithMedia": {
+                    "field": "photo",
+                    "section": "media",
+                    "on": [
+                        0.01,
+                        0.675,
+                        0.98,
+                        0.325
+                    ]
+                }
+            }
+        },
+        "anchors": {
+            "heart": {
+                "portrait": [
+                    0.5,
+                    0.4
+                ],
+                "landscape": [
+                    0.5,
+                    0.4
+                ]
+            }
+        },
+        "ambient": {
+            "particles": [
+                {
+                    "kind": "petals",
+                    "shape": "foil",
+                    "effect": "foil",
+                    "count": 12,
+                    "colors": [
+                        "226,64,44",
+                        "255,214,122",
+                        "126,204,178",
+                        "255,246,232"
+                    ]
+                },
+                {
+                    "kind": "balloons",
+                    "effect": "balloons",
+                    "count": 5
+                }
+            ]
+        }
+    },
+    "quick": [
+        {
+            "field": "sender",
+            "label": "Your name",
+            "placeholder": "Your name"
+        }
+    ],
+    "story": {
+        "look": "tv",
+        "paper": "party",
+        "pages": {
+            "message": {
+                "open": "cake",
+                "air": "confetti",
+                "burst": "confetti"
+            },
+            "film": {
+                "open": "book",
+                "air": "balloons",
+                "burst": "balloons"
+            },
+            "gallery": {
+                "open": "strip",
+                "air": "sparkle",
+                "burst": "none"
+            },
+            "signature": {
+                "open": "pop",
+                "air": "confetti",
+                "burst": "streamers"
+            }
+        }
+    }
+}

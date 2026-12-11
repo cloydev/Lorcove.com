@@ -1,0 +1,3 @@
+All font files in this directory are licensed under the SIL Open Font License, Version 1.1.
+Google Sans Flex (also served here as "Lorcove Wide", "Lorcove Round" and "Lorcove Punch", three fixed cuts of it), Instrument Serif, Great Vibes.
+https://openfontlicense.org

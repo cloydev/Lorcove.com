@@ -1,0 +1,252 @@
+{
+    "id": "mehppy-birthday",
+    "version": 1,
+    "name": "Mehppy Birthday",
+    "occasion": "fun",
+    "access": "free",
+    "freePhotos": "each",
+    "ctaWho": [
+        "from {myName}"
+    ],
+    "srTitle": "A surprise from {myName}",
+    "slugPatterns": [
+        "{myName}-&-{yourName}",
+        "{yourName}-&-{myName}",
+        "{myName}",
+        "{yourName}"
+    ],
+    "quick": [
+        {
+            "field": "myName",
+            "label": "Your name",
+            "placeholder": "Your name"
+        },
+        {
+            "field": "yourName",
+            "label": "Their name",
+            "placeholder": "Their name"
+        }
+    ],
+    "computed": [],
+    "sections": [
+        {
+            "id": "reel",
+            "label": "Photo & video reel",
+            "hint": "At the end, your photos and videos play as a reel.",
+            "default": false,
+            "tier": "premium"
+        },
+        {
+            "id": "surprise",
+            "label": "Surprise clip",
+            "hint": "Plays the moment they tap the cover: a greeting, a meme, a dance. Up to 3, one after another, each from where you choose.",
+            "default": false,
+            "tier": "premium"
+        }
+    ],
+    "blocks": [],
+    "palettes": [],
+    "typography": [],
+    "effects": [],
+    "decor": [],
+    "variants": [],
+    "align": "center",
+    "summary": "A barn, string lights and a choir of goats in party hats, booked to sing Happy Birthday. The birthday star conducts: every tap is the next bleat. Then a wish, three candles, and a goat that eats the cake.",
+    "coverEyebrow": "The goat choir is ready",
+    "find": "fun game birthday happy birthday bday goat goats kambing choir meme funny cake candles wish party barn sing song bleat meh kaarawan maligayang kaarawan",
+    "art": {
+        "dir": "mehppy-birthday",
+        "tint": "#ffd23f",
+        "stageBg": "#3a2112",
+        "stageInk": "#fff3dc",
+        "alt": "Red barn doors with a goat choir sign, and a goat in a party hat",
+        "galleryAlt": "A goat choir sings Happy Birthday in a barn full of string lights"
+    },
+    "play": {
+        "game": "goats",
+        "art": []
+    },
+    "fields": [
+        {
+            "id": "myName",
+            "type": "text",
+            "label": "Me",
+            "placeholder": "Your name or nickname",
+            "maxLength": 24,
+            "tier": "free",
+            "group": "names",
+            "required": true,
+            "hint": "Messenger shows “… sent a magic” with your name and your first photo."
+        },
+        {
+            "id": "yourName",
+            "type": "text",
+            "label": "You",
+            "placeholder": "Their name or nickname",
+            "maxLength": 24,
+            "tier": "free",
+            "group": "names",
+            "required": true,
+            "hint": "The one you send it to."
+        },
+        {
+            "id": "myPhotos",
+            "type": "gallery",
+            "label": "Photos of me",
+            "tier": "free",
+            "group": "media",
+            "maxItems": 3,
+            "default": [
+                "photo-him-1",
+                "photo-him-2",
+                "photo-him-3"
+            ],
+            "hint": "Up to 3. Your first one is on the booking slip."
+        },
+        {
+            "id": "yourPhotos",
+            "type": "gallery",
+            "label": "Photos of you",
+            "tier": "free",
+            "group": "media",
+            "maxItems": 3,
+            "default": [
+                "photo-her-1",
+                "photo-her-2",
+                "photo-her-3"
+            ],
+            "hint": "Up to 3. Their first one is tonight’s Birthday Star."
+        },
+        {
+            "id": "video1",
+            "type": "media",
+            "label": "Video 1",
+            "accept": [
+                "video"
+            ],
+            "tier": "free",
+            "group": "media",
+            "section": "reel",
+            "default": {
+                "source": "stock",
+                "id": "clip-pillow-fight"
+            }
+        },
+        {
+            "id": "video2",
+            "type": "media",
+            "label": "Video 2",
+            "accept": [
+                "video"
+            ],
+            "tier": "free",
+            "group": "media",
+            "section": "reel",
+            "default": {
+                "source": "stock",
+                "id": "clip-hand-in-hand"
+            }
+        },
+        {
+            "id": "video3",
+            "type": "media",
+            "label": "Video 3",
+            "accept": [
+                "video"
+            ],
+            "tier": "free",
+            "group": "media",
+            "section": "reel",
+            "default": {
+                "source": "stock",
+                "id": "clip-beach-sunset"
+            }
+        },
+        {
+            "id": "clip1",
+            "type": "media",
+            "label": "Surprise clip 1",
+            "accept": [
+                "video"
+            ],
+            "tier": "free",
+            "group": "media",
+            "section": "surprise",
+            "default": {
+                "source": "none"
+            }
+        },
+        {
+            "id": "clip2",
+            "type": "media",
+            "label": "Surprise clip 2",
+            "accept": [
+                "video"
+            ],
+            "tier": "free",
+            "group": "media",
+            "section": "surprise",
+            "default": {
+                "source": "none"
+            }
+        },
+        {
+            "id": "clip3",
+            "type": "media",
+            "label": "Surprise clip 3",
+            "accept": [
+                "video"
+            ],
+            "tier": "free",
+            "group": "media",
+            "section": "surprise",
+            "default": {
+                "source": "none"
+            }
+        },
+        {
+            "id": "line1",
+            "label": "The choir's hello",
+            "maxLength": 40,
+            "default": "Ahem. We are the Goat Choir. 🐐",
+            "type": "text",
+            "tier": "premium",
+            "group": "words"
+        },
+        {
+            "id": "line2",
+            "label": "The birthday line",
+            "maxLength": 32,
+            "default": "Happy birthday, love! 🎂",
+            "type": "text",
+            "tier": "premium",
+            "group": "words"
+        },
+        {
+            "id": "message",
+            "type": "textarea",
+            "label": "Last words",
+            "maxLength": 200,
+            "default": "Another year of you, and I'm the lucky one.\nI love you more than goats love cake. 🐐",
+            "tier": "premium",
+            "group": "words"
+        },
+        {
+            "id": "music",
+            "type": "audio",
+            "label": "Music",
+            "tier": "premium",
+            "group": "media",
+            "default": {
+                "source": "stock",
+                "id": "music-goats"
+            }
+        }
+    ],
+    "sample": {
+        "fields": {
+            "myName": "Paolo",
+            "yourName": "Bea"
+        }
+    }
+}

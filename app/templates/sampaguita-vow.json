@@ -1,0 +1,628 @@
+{
+    "id": "sampaguita-vow",
+    "version": 1,
+    "name": "Sampaguita Vow",
+    "occasion": "wedding",
+    "access": "free",
+    "summary": "A satin bow comes undone, handmade paper opens in window light, and your names are on the card inside.",
+    "coverEyebrow": "You’re invited",
+    "ctaWho": "{partnerOne} & {partnerTwo}",
+    "srTitle": "Wedding invitation of {partnerOne} and {partnerTwo}",
+    "slugPatterns": [
+        "{partnerOne}-&-{partnerTwo}",
+        "{partnerOne}-wedding"
+    ],
+    "eventDurationHours": 6,
+    "fields": [
+        {
+            "id": "partnerOne",
+            "type": "text",
+            "label": "Your name",
+            "placeholder": "Jeo",
+            "maxLength": 40,
+            "tier": "free",
+            "group": "couple",
+            "required": true
+        },
+        {
+            "id": "partnerTwo",
+            "type": "text",
+            "label": "Your partner’s name",
+            "placeholder": "Ghelee",
+            "maxLength": 40,
+            "tier": "free",
+            "group": "couple",
+            "required": true
+        },
+        {
+            "id": "hostLine",
+            "type": "text",
+            "label": "Opening line",
+            "maxLength": 60,
+            "tier": "premium",
+            "group": "couple",
+            "default": "Together with their families"
+        },
+        {
+            "id": "ceremony",
+            "type": "event",
+            "label": "Ceremony date & time",
+            "tier": "free",
+            "group": "ceremony",
+            "required": true
+        },
+        {
+            "id": "ceremonyVenue",
+            "type": "venue",
+            "label": "Ceremony place",
+            "tier": "free",
+            "group": "ceremony",
+            "required": true
+        },
+        {
+            "id": "reception",
+            "type": "event",
+            "label": "Reception date & time",
+            "tier": "free",
+            "group": "reception"
+        },
+        {
+            "id": "receptionVenue",
+            "type": "venue",
+            "label": "Reception place",
+            "tier": "free",
+            "group": "reception"
+        },
+        {
+            "id": "dressCode",
+            "type": "text",
+            "label": "Dress code",
+            "placeholder": "Filipiniana or formal",
+            "maxLength": 80,
+            "tier": "premium",
+            "group": "details",
+            "section": "details"
+        },
+        {
+            "id": "note",
+            "type": "textarea",
+            "label": "A note for guests",
+            "maxLength": 600,
+            "tier": "premium",
+            "group": "details",
+            "section": "story",
+            "default": "We would be so happy to have you with us as we begin our life together. Your presence is the only gift we ask for."
+        },
+        {
+            "id": "couplePhoto",
+            "type": "media",
+            "label": "Couple photo",
+            "accept": [
+                "image"
+            ],
+            "tier": "free",
+            "group": "media",
+            "section": "story",
+            "default": {
+                "source": "stock",
+                "id": "photo-flowers"
+            }
+        },
+        {
+            "id": "film",
+            "type": "media",
+            "label": "Video or photo in the storybook",
+            "accept": [
+                "video",
+                "image"
+            ],
+            "tier": "free",
+            "group": "media",
+            "section": "film",
+            "default": {
+                "source": "stock",
+                "id": "clip-wedding"
+            }
+        },
+        {
+            "id": "filmCaption",
+            "type": "text",
+            "label": "Words under it",
+            "maxLength": 48,
+            "tier": "premium",
+            "group": "media",
+            "section": "film",
+            "default": "Our story"
+        },
+        {
+            "id": "gallery",
+            "type": "gallery",
+            "label": "Photos",
+            "tier": "free",
+            "group": "media",
+            "section": "gallery",
+            "maxItems": 6,
+            "default": [
+                "photo-rings",
+                "photo-storybook",
+                "photo-flowers"
+            ]
+        },
+        {
+            "id": "music",
+            "type": "audio",
+            "label": "Music",
+            "tier": "premium",
+            "group": "media",
+            "default": {
+                "source": "stock",
+                "id": "music-sampaguita"
+            }
+        }
+    ],
+    "computed": [],
+    "rsvp": true,
+    "sections": [
+        {
+            "id": "countdown",
+            "label": "Countdown",
+            "default": true,
+            "tier": "premium"
+        },
+        {
+            "id": "story",
+            "label": "Note & photo",
+            "default": true,
+            "tier": "premium"
+        },
+        {
+            "id": "film",
+            "label": "Video",
+            "default": true,
+            "tier": "premium"
+        },
+        {
+            "id": "details",
+            "label": "Event details",
+            "default": true,
+            "tier": "premium"
+        },
+        {
+            "id": "gallery",
+            "label": "Gallery",
+            "default": true,
+            "tier": "premium"
+        },
+        {
+            "id": "rsvp",
+            "label": "RSVP",
+            "default": true,
+            "tier": "premium"
+        }
+    ],
+    "blocks": [
+        {
+            "id": "film",
+            "type": "film",
+            "section": "film",
+            "field": "film",
+            "or": "couplePhoto",
+            "cover": [
+                "{partnerOne} & {partnerTwo}"
+            ],
+            "caption": [
+                "{filmCaption}"
+            ],
+            "over": [
+                "The story of"
+            ],
+            "names": [
+                "{partnerOne} & {partnerTwo}"
+            ],
+            "lead": [
+                "{filmCaption}",
+                "{partnerOne} & {partnerTwo}"
+            ],
+            "words": "note",
+            "alt": "A storybook with the couple’s video inside"
+        },
+        {
+            "id": "names",
+            "type": "names",
+            "kicker": "{hostLine}",
+            "names": "{partnerOne} & {partnerTwo}",
+            "sub": "invite you to celebrate their wedding",
+            "date": "{date:ceremony|Date and place to follow}"
+        },
+        {
+            "id": "story",
+            "type": "message",
+            "section": "story",
+            "kicker": "A note from us",
+            "title": "",
+            "body": "note",
+            "media": "couplePhoto",
+            "mediaAlt": "The couple"
+        },
+        {
+            "id": "countdown",
+            "type": "countdown",
+            "field": "ceremony",
+            "section": "countdown",
+            "kicker": "Until we say I do",
+            "arrived": "Just married",
+            "arrivedNote": "Thank you for celebrating with us."
+        },
+        {
+            "id": "details",
+            "type": "details",
+            "section": "details",
+            "title": "The details",
+            "calendar": true,
+            "items": [
+                {
+                    "icon": "wedding",
+                    "label": "Ceremony",
+                    "event": "ceremony",
+                    "venue": "ceremonyVenue"
+                },
+                {
+                    "icon": "venue",
+                    "label": "Reception",
+                    "event": "reception",
+                    "venue": "receptionVenue"
+                },
+                {
+                    "icon": "text",
+                    "label": "Dress code",
+                    "text": "{dressCode}"
+                }
+            ]
+        },
+        {
+            "id": "gallery",
+            "type": "gallery",
+            "field": "gallery",
+            "section": "gallery",
+            "title": "Moments"
+        },
+        {
+            "id": "rsvp",
+            "type": "rsvp",
+            "section": "rsvp",
+            "title": "Will you celebrate with us?"
+        },
+        {
+            "id": "signature",
+            "type": "signature",
+            "lead": "With love,",
+            "text": "{partnerOne} & {partnerTwo}"
+        }
+    ],
+    "sample": {
+        "fields": {
+            "partnerOne": "Jeo",
+            "partnerTwo": "Ghelee",
+            "ceremony": {
+                "tz": "Asia/Manila",
+                "local": "2027-02-14T15:00"
+            },
+            "ceremonyVenue": {
+                "name": "San Agustin Church",
+                "address": "General Luna St, Intramuros, Manila",
+                "map": "",
+                "hidden": false
+            },
+            "reception": {
+                "tz": "Asia/Manila",
+                "local": "2027-02-14T18:00"
+            },
+            "receptionVenue": {
+                "name": "The Manila Hotel",
+                "address": "One Rizal Park, Ermita, Manila",
+                "map": "",
+                "hidden": false
+            },
+            "dressCode": "Filipiniana or formal"
+        }
+    },
+    "find": "wedding kasal sampaguita ribbon green linen flowers invitation",
+    "art": {
+        "dir": "sampaguita-vow",
+        "tint": "#8fb29b",
+        "stageBg": "#d9cbb2",
+        "stageInk": "#173a30",
+        "alt": "A green handmade gatefold tied with champagne satin and a sprig of sampaguita on linen",
+        "galleryAlt": "A green wedding invitation tied with a satin bow and sampaguita"
+    },
+    "typography": [
+        {
+            "id": "classic",
+            "label": "Classic",
+            "tier": "free",
+            "display": "Instrument Serif",
+            "text": "Google Sans Flex",
+            "weight": 400,
+            "track": -0.018,
+            "size": 1.12
+        },
+        {
+            "id": "script",
+            "label": "Hand script",
+            "tier": "premium",
+            "display": "Great Vibes",
+            "text": "Google Sans Flex",
+            "weight": 400,
+            "track": 0,
+            "size": 1.2
+        },
+        {
+            "id": "modern",
+            "label": "Modern",
+            "tier": "premium",
+            "display": "Google Sans Flex",
+            "text": "Google Sans Flex",
+            "weight": 700,
+            "track": -0.035
+        }
+    ],
+    "palettes": [
+        {
+            "id": "linen",
+            "label": "Linen",
+            "tier": "free",
+            "swatch": [
+                "#f3ecdf",
+                "#1f5c49"
+            ],
+            "vars": {
+                "--bg": "#f6f0e5",
+                "--bg2": "#e8deca",
+                "--surface": "#fffdf8",
+                "--ink": "#173a30",
+                "--muted": "#66715f",
+                "--accent": "#1c5a47",
+                "--on-bg": "#173a30",
+                "--on-bg-muted": "#66715f",
+                "--glow": "#cfa566"
+            }
+        },
+        {
+            "id": "evergreen",
+            "label": "Evergreen",
+            "tier": "premium",
+            "swatch": [
+                "#0e2c24",
+                "#d8b77c"
+            ],
+            "vars": {
+                "--bg": "#0e2c24",
+                "--bg2": "#17443a",
+                "--surface": "#fffaf0",
+                "--ink": "#173a30",
+                "--muted": "#66715f",
+                "--accent": "#1c5a47",
+                "--on-bg": "#f5ecd9",
+                "--on-bg-muted": "#b9c8b8",
+                "--glow": "#d8b77c"
+            }
+        },
+        {
+            "id": "blush",
+            "label": "Blush",
+            "tier": "premium",
+            "swatch": [
+                "#fbeeea",
+                "#a4506a"
+            ],
+            "vars": {
+                "--bg": "#fdf3f0",
+                "--bg2": "#f5ded9",
+                "--surface": "#ffffff",
+                "--ink": "#4a2331",
+                "--muted": "#8a6571",
+                "--accent": "#9c4560",
+                "--on-bg": "#4a2331",
+                "--on-bg-muted": "#8a6571",
+                "--glow": "#e2b08f"
+            }
+        }
+    ],
+    "effects": [
+        {
+            "id": "petals",
+            "label": "Falling petals",
+            "default": true,
+            "tier": "premium"
+        },
+        {
+            "id": "candlelight",
+            "label": "Candlelight",
+            "default": false,
+            "tier": "studio"
+        }
+    ],
+    "decor": [],
+    "variants": [],
+    "scene": {
+        "film": {
+            "aspect": {
+                "portrait": 0.5,
+                "landscape": 1.7778
+            },
+            "width": {
+                "portrait": 720,
+                "landscape": 1600
+            }
+        },
+        "focus": {
+            "portrait": [
+                0.1,
+                0.17,
+                0.8,
+                0.6
+            ],
+            "landscape": [
+                0.28,
+                0.08,
+                0.44,
+                0.84
+            ]
+        },
+        "slots": {
+            "card": {
+                "pose": "settled",
+                "tone": "paper",
+                "on": [
+                    0,
+                    0,
+                    1,
+                    1
+                ],
+                "lines": [
+                    {
+                        "text": "{hostLine}",
+                        "style": "small",
+                        "requires": "hostLine"
+                    },
+                    {
+                        "text": "{partnerOne}",
+                        "style": "names",
+                        "requires": "partnerOne"
+                    },
+                    {
+                        "text": "&",
+                        "style": "amp",
+                        "requires": [
+                            "partnerOne",
+                            "partnerTwo"
+                        ]
+                    },
+                    {
+                        "text": "{partnerTwo}",
+                        "style": "names",
+                        "requires": "partnerTwo"
+                    },
+                    {
+                        "text": "{date:ceremony}",
+                        "style": "small",
+                        "requires": "ceremony"
+                    },
+                    {
+                        "text": "{ceremonyVenue}",
+                        "style": "sign",
+                        "requires": "ceremonyVenue"
+                    }
+                ]
+            }
+        },
+        "anchors": {
+            "heart": {
+                "portrait": [
+                    0.5,
+                    0.4
+                ],
+                "landscape": [
+                    0.5,
+                    0.4
+                ]
+            }
+        },
+        "ambient": {
+            "vignette": {
+                "effect": "candlelight",
+                "color": "78,40,14",
+                "alpha": 0.7
+            },
+            "particles": [
+                {
+                    "kind": "petals",
+                    "effect": "petals",
+                    "count": 11
+                },
+                {
+                    "kind": "bokeh",
+                    "effect": "candlelight",
+                    "count": 14,
+                    "colors": [
+                        "255,214,150",
+                        "255,232,196",
+                        "255,200,150"
+                    ],
+                    "avoid": {
+                        "portrait": [
+                            0.16,
+                            0.2,
+                            0.68,
+                            0.56
+                        ],
+                        "landscape": [
+                            0.33,
+                            0.12,
+                            0.34,
+                            0.76
+                        ]
+                    }
+                }
+            ]
+        }
+    },
+    "quick": [
+        {
+            "field": "partnerOne",
+            "label": "Your name",
+            "placeholder": "Your name"
+        },
+        {
+            "field": "partnerTwo",
+            "label": "Your partner’s name",
+            "placeholder": "Partner’s name"
+        }
+    ],
+    "story": {
+        "look": "ivory",
+        "paper": "ivory",
+        "pages": {
+            "names": {
+                "open": "veil",
+                "air": "petals",
+                "burst": "petals"
+            },
+            "story": {
+                "open": "letter",
+                "air": "petals",
+                "burst": "none"
+            },
+            "film": {
+                "open": "book",
+                "air": "sparkle",
+                "burst": "birds"
+            },
+            "countdown": {
+                "open": "popup",
+                "air": "butterflies",
+                "burst": "butterflies"
+            },
+            "details": {
+                "open": "turn",
+                "air": "lights",
+                "burst": "none"
+            },
+            "gallery": {
+                "open": "prints",
+                "air": "petals",
+                "burst": "petals"
+            },
+            "rsvp": {
+                "open": "scroll",
+                "air": "fireflies",
+                "burst": "none"
+            },
+            "signature": {
+                "open": "doors",
+                "air": "lanterns",
+                "burst": "lanterns"
+            }
+        }
+    }
+}

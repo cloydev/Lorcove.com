@@ -1,0 +1,145 @@
+{
+    "id": "scene-tv",
+    "alt": "An old television with a moving picture",
+    "table": "#f39a55",
+    "fields": [
+        {
+            "id": "title",
+            "type": "words"
+        },
+        {
+            "id": "caption",
+            "type": "words"
+        },
+        {
+            "id": "lead",
+            "type": "words"
+        },
+        {
+            "id": "over",
+            "type": "words"
+        },
+        {
+            "id": "names",
+            "type": "words"
+        },
+        {
+            "id": "words",
+            "type": "words"
+        },
+        {
+            "id": "media",
+            "type": "media"
+        }
+    ],
+    "tones": {
+        "tv": {
+            "cover": "#8c2415",
+            "caption": "#8c2415",
+            "left": "#b92c18"
+        }
+    },
+    "play": {
+        "from": [
+            0.2,
+            0.26,
+            0.6,
+            0.22
+        ],
+        "after": 980,
+        "sound": "tv"
+    },
+    "scene": {
+        "film": {
+            "aspect": {
+                "portrait": 0.5,
+                "landscape": 1.7778
+            },
+            "width": {
+                "portrait": 720,
+                "landscape": 1440
+            },
+            "photo": {
+                "field": "media",
+                "face": "settled",
+                "on": [
+                    0,
+                    0,
+                    1,
+                    1
+                ]
+            }
+        },
+        "focus": {
+            "portrait": [
+                0.03,
+                0.08,
+                0.94,
+                0.84
+            ],
+            "landscape": [
+                0.07,
+                0.02,
+                0.86,
+                0.95
+            ]
+        },
+        "slots": {
+            "cover": {
+                "pose": "closed",
+                "face": "label",
+                "on": [
+                    0.02,
+                    0.02,
+                    0.96,
+                    0.96
+                ],
+                "lines": [
+                    {
+                        "text": "{title}",
+                        "style": "tag"
+                    }
+                ],
+                "until": 28
+            },
+            "caption": {
+                "pose": "settled",
+                "face": "label",
+                "on": [
+                    0.02,
+                    0.02,
+                    0.96,
+                    0.96
+                ],
+                "lines": [
+                    {
+                        "text": "{caption}",
+                        "style": "tag"
+                    }
+                ],
+                "from": 28
+            },
+            "left": {
+                "pose": "always",
+                "face": "aside",
+                "on": [
+                    0.04,
+                    0.08,
+                    0.92,
+                    0.84
+                ],
+                "lines": [
+                    {
+                        "text": "{over}",
+                        "style": "eyebrow"
+                    },
+                    {
+                        "text": "{names}",
+                        "style": "names"
+                    }
+                ],
+                "only": "landscape"
+            }
+        }
+    }
+}

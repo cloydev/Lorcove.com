@@ -1,0 +1,665 @@
+{
+    "id": "first-light",
+    "version": 1,
+    "name": "First Light",
+    "occasion": "christening",
+    "access": "free",
+    "summary": "The sun rises over soft clouds, a baby mobile turns, and the pearl card shows your little one’s name and photo.",
+    "coverEyebrow": "You’re invited to a christening",
+    "ctaWho": "{childName}",
+    "srTitle": "Christening invitation for {childName}",
+    "slugPatterns": [
+        "{childName}-christening",
+        "{childName}"
+    ],
+    "eventDurationHours": 4,
+    "fields": [
+        {
+            "id": "childName",
+            "type": "text",
+            "label": "Your child’s name",
+            "placeholder": "Gabriel Santos",
+            "maxLength": 50,
+            "tier": "free",
+            "group": "child",
+            "required": true
+        },
+        {
+            "id": "parents",
+            "type": "text",
+            "label": "Parents",
+            "placeholder": "Mark & Liza Santos",
+            "maxLength": 80,
+            "tier": "free",
+            "group": "child"
+        },
+        {
+            "id": "blessingLine",
+            "type": "text",
+            "label": "Opening line",
+            "maxLength": 60,
+            "tier": "premium",
+            "group": "child",
+            "default": "In the light of faith"
+        },
+        {
+            "id": "ceremony",
+            "type": "event",
+            "label": "Baptism date & time",
+            "tier": "free",
+            "group": "ceremony",
+            "required": true
+        },
+        {
+            "id": "church",
+            "type": "venue",
+            "label": "Church",
+            "tier": "free",
+            "group": "ceremony",
+            "required": true
+        },
+        {
+            "id": "reception",
+            "type": "event",
+            "label": "Reception date & time",
+            "tier": "free",
+            "group": "reception"
+        },
+        {
+            "id": "receptionVenue",
+            "type": "venue",
+            "label": "Reception place",
+            "tier": "free",
+            "group": "reception"
+        },
+        {
+            "id": "godparents",
+            "type": "textarea",
+            "label": "Godparents (one per line)",
+            "maxLength": 600,
+            "tier": "free",
+            "group": "details",
+            "section": "godparents",
+            "placeholder": "Ninong Paolo Reyes\nNinang Carla Dizon"
+        },
+        {
+            "id": "note",
+            "type": "textarea",
+            "label": "A note for guests",
+            "maxLength": 500,
+            "tier": "premium",
+            "group": "details",
+            "section": "note",
+            "default": "Join us as we welcome our little one into the Church and into the arms of our family and friends."
+        },
+        {
+            "id": "portrait",
+            "type": "media",
+            "label": "Portrait (optional)",
+            "accept": [
+                "image"
+            ],
+            "tier": "free",
+            "group": "media",
+            "section": "portrait",
+            "default": {
+                "source": "none"
+            }
+        },
+        {
+            "id": "film",
+            "type": "media",
+            "label": "Video or photo under the balloon",
+            "accept": [
+                "video",
+                "image"
+            ],
+            "tier": "free",
+            "group": "media",
+            "section": "film",
+            "default": {
+                "source": "stock",
+                "id": "clip-christening"
+            }
+        },
+        {
+            "id": "filmCaption",
+            "type": "text",
+            "label": "Words under it",
+            "maxLength": 48,
+            "tier": "premium",
+            "group": "media",
+            "section": "film",
+            "default": "Our little light"
+        },
+        {
+            "id": "gallery",
+            "type": "gallery",
+            "label": "Photos",
+            "tier": "free",
+            "group": "media",
+            "section": "gallery",
+            "maxItems": 6,
+            "default": [
+                "photo-clouds",
+                "photo-flowers",
+                "photo-doves"
+            ]
+        },
+        {
+            "id": "music",
+            "type": "audio",
+            "label": "Music",
+            "tier": "premium",
+            "group": "media",
+            "default": {
+                "source": "stock",
+                "id": "music-firstlight"
+            }
+        }
+    ],
+    "computed": [],
+    "rsvp": true,
+    "sections": [
+        {
+            "id": "portrait",
+            "label": "Portrait",
+            "default": true,
+            "tier": "premium"
+        },
+        {
+            "id": "countdown",
+            "label": "Countdown",
+            "default": true,
+            "tier": "premium"
+        },
+        {
+            "id": "note",
+            "label": "Note",
+            "default": true,
+            "tier": "premium"
+        },
+        {
+            "id": "film",
+            "label": "Video",
+            "default": true,
+            "tier": "premium"
+        },
+        {
+            "id": "details",
+            "label": "Event details",
+            "default": true,
+            "tier": "premium"
+        },
+        {
+            "id": "godparents",
+            "label": "Godparents",
+            "default": true,
+            "tier": "premium"
+        },
+        {
+            "id": "gallery",
+            "label": "Photos",
+            "default": true,
+            "tier": "premium"
+        },
+        {
+            "id": "rsvp",
+            "label": "RSVP",
+            "default": true,
+            "tier": "premium"
+        }
+    ],
+    "blocks": [
+        {
+            "id": "film",
+            "type": "film",
+            "section": "film",
+            "field": "film",
+            "or": "portrait",
+            "cover": [
+                "{childName}"
+            ],
+            "caption": [
+                "{filmCaption}",
+                "{childName}"
+            ],
+            "over": [
+                "The story of"
+            ],
+            "names": [
+                "{childName}"
+            ],
+            "lead": [
+                "{childName}"
+            ],
+            "words": "note",
+            "alt": "A hot-air balloon carries a video"
+        },
+        {
+            "id": "names",
+            "type": "names",
+            "kicker": "{blessingLine}",
+            "names": "{childName}",
+            "sub": "will receive the Sacrament of Baptism",
+            "date": "{date:ceremony|Date and place to follow}"
+        },
+        {
+            "id": "countdown",
+            "type": "countdown",
+            "field": "ceremony",
+            "section": "countdown",
+            "kicker": "Counting down to the big day",
+            "arrived": "Welcome, little one",
+            "arrivedNote": "Thank you for praying with us."
+        },
+        {
+            "id": "note",
+            "type": "message",
+            "section": "note",
+            "title": "{parents}",
+            "body": "note"
+        },
+        {
+            "id": "details",
+            "type": "details",
+            "section": "details",
+            "title": "The details",
+            "calendar": true,
+            "items": [
+                {
+                    "icon": "christening",
+                    "label": "Baptism",
+                    "event": "ceremony",
+                    "venue": "church"
+                },
+                {
+                    "icon": "venue",
+                    "label": "Reception",
+                    "event": "reception",
+                    "venue": "receptionVenue"
+                }
+            ]
+        },
+        {
+            "id": "godparents",
+            "type": "message",
+            "section": "godparents",
+            "kicker": "Ninongs & Ninangs",
+            "title": "",
+            "body": "godparents",
+            "page": "Godparents"
+        },
+        {
+            "id": "gallery",
+            "type": "gallery",
+            "field": "gallery",
+            "section": "gallery",
+            "title": "First moments"
+        },
+        {
+            "id": "rsvp",
+            "type": "rsvp",
+            "section": "rsvp",
+            "title": "Will you join us?"
+        },
+        {
+            "id": "signature",
+            "type": "signature",
+            "lead": "With love,",
+            "text": "{parents|The family}"
+        }
+    ],
+    "sample": {
+        "fields": {
+            "childName": "Gabriel Santos",
+            "parents": "Mark & Liza Santos",
+            "ceremony": {
+                "tz": "Asia/Manila",
+                "local": "2027-01-10T10:00"
+            },
+            "church": {
+                "name": "Our Lady of Remedies Parish",
+                "address": "Malate, Manila",
+                "map": "",
+                "hidden": false
+            },
+            "reception": {
+                "tz": "Asia/Manila",
+                "local": "2027-01-10T12:00"
+            },
+            "receptionVenue": {
+                "name": "Café Adriatico",
+                "address": "Remedios Circle, Malate, Manila",
+                "map": "",
+                "hidden": false
+            },
+            "godparents": "Ninong Paolo Reyes\nNinang Carla Dizon\nNinang Bea Lim"
+        }
+    },
+    "find": "christening baptism binyag baby cloud sky blue stars",
+    "art": {
+        "dir": "first-light",
+        "tint": "#8cb8f2",
+        "stageBg": "#86b1ee",
+        "stageInk": "#0f2c5c",
+        "alt": "A cloud mobile with golden stars and a pearl card on a blue ribbon at sunrise",
+        "galleryAlt": "A christening card hanging from a cloud with golden stars"
+    },
+    "typography": [
+        {
+            "id": "classic",
+            "label": "Classic",
+            "tier": "free",
+            "display": "Instrument Serif",
+            "text": "Google Sans Flex",
+            "weight": 400,
+            "track": -0.018,
+            "size": 1.12
+        },
+        {
+            "id": "round",
+            "label": "Round",
+            "tier": "premium",
+            "display": "Lorcove Round",
+            "text": "Google Sans Flex",
+            "weight": 800,
+            "track": -0.02,
+            "size": 0.98
+        },
+        {
+            "id": "script",
+            "label": "Hand script",
+            "tier": "premium",
+            "display": "Great Vibes",
+            "text": "Google Sans Flex",
+            "weight": 400,
+            "track": 0,
+            "size": 1.2
+        }
+    ],
+    "palettes": [
+        {
+            "id": "sky",
+            "label": "Sky",
+            "tier": "free",
+            "swatch": [
+                "#e3efff",
+                "#2f6fd0"
+            ],
+            "vars": {
+                "--bg": "#eaf3ff",
+                "--bg2": "#fdeee6",
+                "--surface": "#ffffff",
+                "--ink": "#1d3766",
+                "--muted": "#5f7196",
+                "--accent": "#2a66c4",
+                "--on-bg": "#1d3766",
+                "--on-bg-muted": "#5f7196",
+                "--glow": "#ffcf8a"
+            }
+        },
+        {
+            "id": "blush",
+            "label": "Blush",
+            "tier": "premium",
+            "swatch": [
+                "#ffeaf0",
+                "#c2517a"
+            ],
+            "vars": {
+                "--bg": "#fff1f4",
+                "--bg2": "#ffe6da",
+                "--surface": "#ffffff",
+                "--ink": "#4c2238",
+                "--muted": "#8a6476",
+                "--accent": "#b54570",
+                "--on-bg": "#4c2238",
+                "--on-bg-muted": "#8a6476",
+                "--glow": "#ffc48f"
+            }
+        },
+        {
+            "id": "cream",
+            "label": "Cream",
+            "tier": "premium",
+            "swatch": [
+                "#fbf4e6",
+                "#8a6a3b"
+            ],
+            "vars": {
+                "--bg": "#fcf6ea",
+                "--bg2": "#f3e8d2",
+                "--surface": "#ffffff",
+                "--ink": "#3e3018",
+                "--muted": "#7d6c50",
+                "--accent": "#856432",
+                "--on-bg": "#3e3018",
+                "--on-bg-muted": "#7d6c50",
+                "--glow": "#ffcf8a"
+            }
+        }
+    ],
+    "effects": [
+        {
+            "id": "motes",
+            "label": "Morning light",
+            "default": true,
+            "tier": "premium"
+        },
+        {
+            "id": "bokeh",
+            "label": "Golden hour",
+            "default": false,
+            "tier": "studio"
+        }
+    ],
+    "decor": [],
+    "variants": [],
+    "scene": {
+        "film": {
+            "aspect": {
+                "portrait": 0.5,
+                "landscape": 1.7778
+            },
+            "width": {
+                "portrait": 720,
+                "landscape": 1440
+            },
+            "photo": {
+                "field": "portrait",
+                "section": "portrait",
+                "on": [
+                    0.24,
+                    0.01,
+                    0.52,
+                    0.465
+                ],
+                "shape": "arch"
+            }
+        },
+        "focus": {
+            "portrait": [
+                0.06,
+                0.04,
+                0.88,
+                0.82
+            ],
+            "landscape": [
+                0.3,
+                0.02,
+                0.4,
+                0.92
+            ]
+        },
+        "slots": {
+            "cover": {
+                "pose": "closed",
+                "tone": "paper",
+                "on": [
+                    0,
+                    0,
+                    1,
+                    1
+                ],
+                "lines": [
+                    {
+                        "text": "{coverEyebrow}",
+                        "style": "eyebrow"
+                    },
+                    {
+                        "text": "{childName}",
+                        "style": "name",
+                        "requires": "childName"
+                    }
+                ]
+            },
+            "card": {
+                "pose": "settled",
+                "tone": "paper",
+                "on": [
+                    0,
+                    0.08,
+                    1,
+                    0.84
+                ],
+                "lines": [
+                    {
+                        "text": "{blessingLine}",
+                        "style": "small",
+                        "requires": "blessingLine"
+                    },
+                    {
+                        "text": "{childName}",
+                        "style": "name",
+                        "requires": "childName"
+                    },
+                    {
+                        "text": "will receive the Sacrament of Baptism",
+                        "style": "sign"
+                    },
+                    {
+                        "text": "{date:ceremony}",
+                        "style": "small",
+                        "requires": "ceremony"
+                    }
+                ],
+                "rectWithMedia": {
+                    "field": "portrait",
+                    "section": "portrait",
+                    "on": [
+                        0,
+                        0.505,
+                        1,
+                        0.495
+                    ]
+                }
+            }
+        },
+        "anchors": {
+            "heart": {
+                "portrait": [
+                    0.5,
+                    0.4
+                ],
+                "landscape": [
+                    0.5,
+                    0.4
+                ]
+            }
+        },
+        "ambient": {
+            "particles": [
+                {
+                    "kind": "motes",
+                    "effect": "motes",
+                    "origin": "heart",
+                    "color": "255,246,220",
+                    "count": 20
+                },
+                {
+                    "kind": "bokeh",
+                    "effect": "bokeh",
+                    "count": 12,
+                    "colors": [
+                        "255,232,190",
+                        "255,214,180",
+                        "220,236,255"
+                    ],
+                    "avoid": {
+                        "portrait": [
+                            0.12,
+                            0.2,
+                            0.76,
+                            0.6
+                        ],
+                        "landscape": [
+                            0.36,
+                            0.12,
+                            0.28,
+                            0.76
+                        ]
+                    }
+                }
+            ]
+        }
+    },
+    "quick": [
+        {
+            "field": "childName",
+            "label": "Your child’s name",
+            "placeholder": "Your child’s name"
+        }
+    ],
+    "story": {
+        "look": "hotair",
+        "paper": "cloud",
+        "pages": {
+            "names": {
+                "open": "clouds",
+                "air": "bubbles",
+                "burst": "stars"
+            },
+            "film": {
+                "open": "book",
+                "air": "feathers",
+                "burst": "birds"
+            },
+            "countdown": {
+                "open": "sunrise",
+                "air": "lights",
+                "burst": "sparkle"
+            },
+            "note": {
+                "open": "candle",
+                "air": "bubbles",
+                "burst": "none"
+            },
+            "details": {
+                "open": "blanket",
+                "air": "feathers",
+                "burst": "none"
+            },
+            "godparents": {
+                "open": "wings",
+                "air": "feathers",
+                "burst": "feathers"
+            },
+            "gallery": {
+                "open": "cubes",
+                "air": "bubbles",
+                "burst": "none"
+            },
+            "rsvp": {
+                "open": "rise",
+                "air": "feathers",
+                "burst": "none"
+            },
+            "signature": {
+                "open": "clouds",
+                "air": "lights",
+                "burst": "bubbles"
+            }
+        }
+    }
+}

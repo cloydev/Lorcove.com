@@ -1,0 +1,136 @@
+/* Sign in, create account, forgotten and new password (views/pages/auth/*, partials/auth-show.php, js/auth.js).
+   One screen on any phone or desktop: nothing to scroll to reach the button. Beside the form, real Lorcove designs float in
+   3D on a night sky. Everything that moves by itself moves with transform and opacity on real elements, rests with reduced
+   motion and on weak phones. Every class starts with au- (site.css owns the short ones). */
+.page-auth { --top-h: clamp(68px, 5.4vw, 84px); }
+.page-auth .foot { display: none; }
+.au { position: relative; display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(420px, .92fr); min-height: calc(100svh - var(--top-h)); }
+
+/* ── the showcase ───────────────────────────────────────────────────────────────────────────────────────────────── */
+.au-show { --w: clamp(150px, 14.5vw, 236px); position: relative; isolation: isolate; overflow: hidden; display: grid; grid-template-rows: minmax(0, 1fr) auto; margin: 14px 0 14px 14px; padding: clamp(18px, 3.6vh, 44px) clamp(24px, 3.6vw, 60px) clamp(22px, 4.4vh, 52px);
+  border-radius: 34px; color: #fff; background: radial-gradient(120% 90% at 18% 8%, #4a22bd 0%, #24106a 42%, #0e0631 100%); box-shadow: 0 30px 70px -36px rgba(36, 12, 110, .85); view-transition-name: au-show; }
+.au-sky { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.au-stars { position: absolute; inset: -10%; opacity: .7;
+  background: radial-gradient(1.5px 1.5px at 12% 18%, #fff, transparent 60%), radial-gradient(1px 1px at 28% 64%, #fff, transparent 60%), radial-gradient(1.2px 1.2px at 46% 12%, #e9dcff, transparent 60%),
+    radial-gradient(1px 1px at 63% 42%, #fff, transparent 60%), radial-gradient(1.6px 1.6px at 81% 22%, #dff4ff, transparent 60%), radial-gradient(1px 1px at 90% 70%, #fff, transparent 60%),
+    radial-gradient(1.3px 1.3px at 34% 86%, #ffe3f6, transparent 60%), radial-gradient(1px 1px at 72% 88%, #fff, transparent 60%), radial-gradient(1.2px 1.2px at 6% 52%, #fff, transparent 60%);
+  animation: au-twinkle 5s ease-in-out infinite alternate; }
+@keyframes au-twinkle { to { opacity: .35; } }
+.au-beam { position: absolute; left: -30%; width: 160%; height: 38%; -webkit-mask: linear-gradient(transparent, #000 35%, #000 65%, transparent); mask: linear-gradient(transparent, #000 35%, #000 65%, transparent); } /* soft edges from a mask, not a blur: a blurred layer this size costs a weak phone tens of MB */
+.au-beam.b1 { top: 6%; background: linear-gradient(90deg, transparent 8%, rgba(143, 212, 255, .22) 38%, rgba(255, 179, 232, .18) 62%, transparent 92%); transform: rotate(-16deg); animation: au-beam1 17s ease-in-out infinite alternate; }
+.au-beam.b2 { top: 46%; background: linear-gradient(90deg, transparent 10%, rgba(185, 154, 255, .26) 45%, transparent 90%); transform: rotate(12deg); animation: au-beam2 23s ease-in-out infinite alternate; }
+@keyframes au-beam1 { to { transform: translateX(9%) rotate(-10deg); } }
+@keyframes au-beam2 { to { transform: translateX(-9%) rotate(17deg); } }
+.au-orb { position: absolute; right: -14%; bottom: -26%; width: 70%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, rgba(255, 150, 220, .3), rgba(255, 150, 220, .12) 40%, transparent 68%); }
+
+/* five designs fanned out in 3D; the fan sways, each card floats, light runs over the glass */
+.au-stage { position: relative; min-height: 0; perspective: 1300px; transform-style: preserve-3d; transition: transform .9s var(--ease); }
+.au-fan { position: absolute; inset: 0; transform-style: preserve-3d; animation: au-sway 15s ease-in-out infinite alternate; }
+@keyframes au-sway { from { transform: rotateY(-8deg) rotateX(4deg); } to { transform: rotateY(8deg) rotateX(-3deg); } }
+.au-c { --x: 0px; --z: 0px; --ry: 0deg; --rz: 0deg; position: absolute; left: 50%; top: 50%; width: var(--w); margin: 0; transform-style: preserve-3d; transform: translate(-50%, -50%) translateX(var(--x)) translateZ(var(--z)) rotateY(var(--ry)) rotateZ(var(--rz)); }
+.au-c0 { --x: calc(var(--w) * -1.18); --z: -170px; --ry: 30deg; --rz: -7deg; }
+.au-c1 { --x: calc(var(--w) * -.62); --z: -50px; --ry: 17deg; --rz: -3deg; }
+.au-c2 { --z: 80px; }
+.au-c3 { --x: calc(var(--w) * .62); --z: -50px; --ry: -17deg; --rz: 3deg; }
+.au-c4 { --x: calc(var(--w) * 1.18); --z: -170px; --ry: -30deg; --rz: 7deg; }
+.au-c-in { animation: au-deal 1.2s cubic-bezier(.16, 1, .3, 1) both; }
+.au-c0 .au-c-in { animation-delay: .32s; } .au-c1 .au-c-in { animation-delay: .18s; } .au-c2 .au-c-in { animation-delay: .04s; } .au-c3 .au-c-in { animation-delay: .25s; } .au-c4 .au-c-in { animation-delay: .39s; }
+@keyframes au-deal { from { opacity: 0; transform: translateY(70px) rotateX(42deg) scale(.86); } }
+.au-c-bob { position: relative; overflow: hidden; border-radius: 22px; aspect-ratio: 4 / 5; background: #2b1570; box-shadow: 0 34px 60px -22px rgba(0, 0, 0, .7), 0 0 0 1px rgba(255, 255, 255, .16); animation: au-bob 6.5s ease-in-out infinite alternate; }
+.au-c0 .au-c-bob { animation-duration: 7.4s; animation-delay: -2s; } .au-c1 .au-c-bob { animation-duration: 6.1s; animation-delay: -4s; } .au-c3 .au-c-bob { animation-duration: 6.8s; animation-delay: -1s; } .au-c4 .au-c-bob { animation-duration: 7.9s; animation-delay: -3s; }
+@keyframes au-bob { from { transform: translateY(-9px); } to { transform: translateY(9px); } }
+.au-c-bob img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.au-gloss { position: absolute; inset: 0; background: linear-gradient(118deg, rgba(255, 255, 255, .34) 0%, rgba(255, 255, 255, .06) 30%, transparent 46%); }
+.au-glint { position: absolute; top: -30%; bottom: -30%; left: 0; width: 38%; background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .38), transparent); transform: translateX(-160%) skewX(-12deg); animation: au-glint 7s cubic-bezier(.65, 0, .35, 1) 1.6s infinite; }
+@keyframes au-glint { 0%, 70% { transform: translateX(-160%) skewX(-12deg); } 100% { transform: translateX(420%) skewX(-12deg); } }
+/* hearts and sparks rising behind the fan */
+.au-rise { position: absolute; inset: 0; pointer-events: none; transform: translateZ(-220px); }
+.au-rise i { position: absolute; bottom: -6%; left: calc(6% + var(--k) * 9.4%); width: 10px; height: 10px; opacity: 0; animation: au-up calc(7s + var(--k) * .55s) linear infinite; animation-delay: calc(var(--k) * -1.3s); }
+.au-rise i.s { border-radius: 50%; background: radial-gradient(circle, #fff 0 25%, rgba(201, 181, 255, .9) 45%, transparent 70%); }
+.au-rise i.h { width: 13px; height: 13px; background: #ff7fc2; clip-path: path('M6.5 12.5 1 7A3.2 3.2 0 0 1 6.5 2.3 3.2 3.2 0 0 1 12 7Z'); }
+@keyframes au-up { 0% { transform: translateY(0) scale(.6); opacity: 0; } 12% { opacity: .9; } 85% { opacity: .55; } 100% { transform: translateY(-62vh) translateX(18px) scale(1.1); opacity: 0; } }
+
+/* the words */
+.au-copy { position: relative; z-index: 2; display: grid; gap: clamp(10px, 1.6vh, 16px); max-width: 560px; }
+.au-mark { position: relative; width: 46px; height: 60px; animation: au-mark 1s var(--spring) .2s both; }
+.au-mark img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 10px 18px rgba(0, 0, 0, .35)); }
+.au-mark-shine { position: absolute; inset: 0; -webkit-mask: url('../brand/mark-256.webp') center / contain no-repeat; mask: url('../brand/mark-256.webp') center / contain no-repeat; overflow: hidden; }
+.au-mark-shine b { position: absolute; top: -20%; bottom: -20%; left: -60%; width: 50%; background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .85), transparent); transform: skewX(-14deg); animation: au-markshine 6s ease-in-out 1.4s infinite; }
+@keyframes au-markshine { 0%, 76% { transform: translateX(0) skewX(-14deg); } 100% { transform: translateX(380%) skewX(-14deg); } }
+@keyframes au-mark { from { opacity: 0; transform: scale(.4) rotate(-16deg); } }
+.au-copy h2 { margin: 0; font-size: clamp(1.9rem, 1rem + 2.3vw, 3.25rem); font-weight: 750; line-height: 1.02; letter-spacing: -.045em; color: #fff; text-wrap: balance; }
+.au-copy h2 span { display: block; color: rgba(255, 255, 255, .78); font-weight: 650; font-size: .62em; letter-spacing: -.02em; margin-bottom: .18em; }
+.au-copy h2 em { font-style: normal; background: linear-gradient(100deg, #c9b5ff, #8fd4ff 40%, #ffb3e8 75%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.au-copy h2 { animation: au-rise .9s var(--ease) .15s both; }
+@keyframes au-rise { from { opacity: 0; transform: translateY(18px); } }
+.au-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; }
+.au-chips li { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px 8px 11px; border-radius: 99px; background: rgba(255, 255, 255, .09); border: 1px solid rgba(255, 255, 255, .16); color: rgba(255, 255, 255, .92); font-size: 14.5px; font-weight: 500; animation: au-rise .8s var(--ease) both; animation-delay: calc(.45s + var(--d) * .12s); }
+.au-chips .ic { color: #c9b5ff; }
+
+/* ── the form ───────────────────────────────────────────────────────────────────────────────────────────────────── */
+.au-side { position: relative; display: grid; place-items: center; padding: clamp(14px, 2.6vh, 32px) clamp(16px, 3vw, 48px); }
+.au-card { position: relative; width: min(440px, 100%); padding: clamp(18px, 2.8vh, 30px) clamp(18px, 2.4vw, 32px); border-radius: 30px; background: rgba(255, 255, 255, .9); border: 1px solid rgba(255, 255, 255, .96);
+  box-shadow: 0 1px 0 #fff inset, var(--sh3); view-transition-name: au-card; animation: au-card .7s var(--ease) both; }
+@keyframes au-card { from { opacity: 0; transform: translateY(16px) scale(.985); } }
+.au-switch { position: relative; display: grid; grid-template-columns: 1fr 1fr; margin: 0 0 clamp(12px, 2.2vh, 20px); padding: 5px; border-radius: 16px; background: #f1ecff; box-shadow: inset 0 1px 2px rgba(63, 22, 160, .08); }
+.au-switch a { position: relative; z-index: 1; display: grid; place-items: center; height: 40px; border-radius: 12px; color: var(--ink2); font-size: 15.5px; font-weight: 600; text-decoration: none; transition: color .3s; }
+.au-switch a[aria-current] { color: var(--v3); }
+.au-pill { position: absolute; top: 5px; bottom: 5px; left: 5px; width: calc(50% - 5px); border-radius: 12px; background: #fff; box-shadow: 0 6px 16px -8px rgba(63, 22, 160, .45), 0 0 0 1px rgba(63, 22, 160, .06); view-transition-name: au-pill; }
+.au[data-auth="signup"] .au-pill { transform: translateX(100%); }
+.au-head h1 { margin: 0 0 6px; font-size: clamp(1.65rem, 1.25rem + 1.3vw, 2.2rem); letter-spacing: -.042em; }
+.au-head p { margin: 0 0 clamp(12px, 2vh, 18px); color: var(--ink2); font-size: 15.5px; line-height: 1.45; }
+.au-badge { display: grid; place-items: center; width: 52px; height: 52px; margin-bottom: 12px; border-radius: 17px; background: var(--grad); color: #fff; box-shadow: 0 14px 26px -14px rgba(91, 33, 211, .9); animation: au-mark .9s var(--spring) both; }
+.au .form-summary { margin-bottom: 12px; padding: 11px 14px; font-size: 15px; }
+.au #g-signin { min-height: 44px; }
+.au .divider { margin: clamp(10px, 1.7vh, 16px) 0; font-size: 14px; }
+.au-form { margin: 0; }
+.au-field { position: relative; margin-bottom: clamp(9px, 1.4vh, 13px); }
+.au-field input { height: 54px; min-height: 0; padding: 20px 46px 5px 46px; border-radius: 15px; font-size: 16.5px; background: #fff; }
+.au-field input[type="password"], .au-field input[data-shown] { padding-right: 54px; }
+.au-field label { position: absolute; left: 47px; top: 0; height: 54px; display: flex; align-items: center; color: var(--ink3); font-size: 16px; pointer-events: none; transform-origin: 0 50%; transition: transform .28s var(--ease), color .2s; }
+.au-field input:focus + label, .au-field input:not(:placeholder-shown) + label, .au-field input:-webkit-autofill + label { transform: translateY(-11px) scale(.76); color: var(--v2); font-weight: 600; }
+.au-field > .ic { position: absolute; left: 16px; top: 17px; color: var(--ink3); pointer-events: none; transition: color .2s, transform .4s var(--spring); }
+.au-field input:focus ~ .ic { color: var(--v); transform: scale(1.08); }
+.au-field input[aria-invalid="true"] { border-color: var(--err); }
+.au-eye { position: absolute; right: 6px; top: 6px; display: grid; place-items: center; width: 42px; height: 42px; padding: 0; border: 0; border-radius: 12px; background: none; color: var(--ink3); cursor: pointer; transition: background .2s, color .2s; }
+.au-eye:hover, .au-eye[aria-pressed="true"] { background: var(--lav); color: var(--v2); }
+.au .err { margin: -4px 2px 10px; font-size: 14px; }
+.au-meter { display: flex; align-items: center; gap: 6px; margin: -3px 2px 12px; color: var(--ink3); font-size: 13px; }
+.au-meter i { position: relative; flex: 0 0 34px; height: 5px; overflow: hidden; border-radius: 5px; background: var(--line); }
+.au-meter i b { position: absolute; inset: 0; border-radius: inherit; background: var(--c, var(--v)); transform: scaleX(0); transform-origin: 0 50%; transition: transform .45s var(--ease), background .3s; }
+.au-meter span { margin-left: 6px; }
+.au-terms { margin: 0 0 clamp(10px, 1.8vh, 16px); font-size: 14.5px; line-height: 1.4; }
+.au-forgot { display: flex; justify-content: flex-end; margin: -2px 2px 12px; font-size: 14.5px; } .au-forgot a { font-weight: 500; }
+.au-go { --bh: 54px; } .au-go .ic.go { transition: transform .5s var(--spring); }
+.au-go[aria-busy="true"] { pointer-events: none; } .au-go[aria-busy="true"] .ic.go { animation: au-busy .9s var(--ease) infinite; }
+@keyframes au-busy { 50% { transform: translateX(6px); opacity: .5; } }
+.au-trust { display: flex; align-items: center; justify-content: center; gap: 7px; margin: clamp(10px, 1.8vh, 16px) 0 0; color: var(--ink3); font-size: 13.5px; text-align: center; }
+.au-back { margin: 16px 0 0; font-size: 15px; } .au-back a { display: inline-flex; align-items: center; gap: 6px; font-weight: 500; }
+.au .notice { margin-bottom: 6px; }
+
+/* ── phones and narrow windows: the showcase becomes a band of floating cards over the form ─────────────────────── */
+@media (max-width: 979px) {
+  .au { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); }
+  .au-show { --w: clamp(70px, 20vw, 124px); height: clamp(112px, 18svh, 200px); margin: 8px 8px 0; padding: 0; border-radius: 26px; grid-template-rows: 1fr; }
+  .au-copy { display: none; }
+  .au-stage { position: absolute; inset: 0 0 28px; }
+  .au-c0, .au-c4 { --z: -120px; }
+  .au-rise i { bottom: 10%; }
+  .au-side { place-items: start center; margin-top: -30px; padding: 0 10px 12px; }
+  .au-card { z-index: 2; background: #fff; }
+}
+@media (max-width: 979px) and (max-height: 900px) { .au[data-auth="signup"] .au-head p { display: none; } .au[data-auth="signup"] .au-head h1 { margin-bottom: 12px; } }
+@media (max-width: 979px) and (max-height: 720px) { .au-show { height: 96px; --w: 64px; } .au-head p { display: none; } .au-head h1 { margin-bottom: 12px; } }
+@media (max-width: 979px) and (max-height: 640px) {
+  .au[data-auth="signup"] .au-show, .au[data-auth="reset"] .au-show { display: none; } .au[data-auth="signup"] .au-side, .au[data-auth="reset"] .au-side { margin-top: 0; padding-top: 8px; }
+  .au-show { height: 84px; --w: 56px; } .au-switch { margin-bottom: 10px; } .au-field input { height: 50px; } .au-field label { height: 50px; } .au-field > .ic { top: 15px; } .au-eye { top: 4px; } .au[data-auth="signup"] .au-trust { display: none; }
+}
+@media (max-width: 420px) { .au-card { padding-inline: 16px; border-radius: 26px; } }
+/* laptops and short desktop windows: a smaller fan; the sign-up card loses its second line */
+@media (min-width: 980px) and (max-height: 800px) { .au-show { --w: clamp(120px, 11vw, 180px); } .au-chips { display: none; } .au[data-auth="signup"] .au-head p { display: none; } .au-head h1 { font-size: clamp(1.5rem, 1.1rem + .9vw, 1.8rem); margin-bottom: 12px; } .au-head p { margin-bottom: 10px; } }
+/* Less motion: the cards are dealt and the words rise as always; what would move forever stands still. A weak phone keeps it all
+   (it moves on the graphics card), with fewer sparks. */
+@media (prefers-reduced-motion: reduce) { .au-stars, .au-beam, .au-fan, .au-c-bob, .au-glint, .au-mark-shine b { animation: none !important; } .au-rise { display: none; } .au-stage { transition: none; } }
+html.low .au-rise i:nth-child(n+6) { display: none; }
+::view-transition-group(au-card) { animation-duration: .45s; animation-timing-function: cubic-bezier(.2, .8, .2, 1); }
+::view-transition-group(au-pill) { animation-duration: .45s; animation-timing-function: cubic-bezier(.3, 1.3, .5, 1); }

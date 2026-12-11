@@ -1,0 +1,243 @@
+{
+    "id": "fly-with-me",
+    "version": 1,
+    "name": "Fly With Me",
+    "occasion": "fun",
+    "access": "free",
+    "freePhotos": "each",
+    "ctaWho": [
+        "from {myName}"
+    ],
+    "srTitle": "A surprise from {myName}",
+    "slugPatterns": [
+        "{myName}-&-{yourName}",
+        "{yourName}-&-{myName}",
+        "{myName}",
+        "{yourName}"
+    ],
+    "quick": [
+        {
+            "field": "myName",
+            "label": "Your name",
+            "placeholder": "Your name"
+        },
+        {
+            "field": "yourName",
+            "label": "Their name",
+            "placeholder": "Their name"
+        }
+    ],
+    "computed": [],
+    "sections": [
+        {
+            "id": "reel",
+            "label": "Photo & video reel",
+            "hint": "At the end, your photos and videos play as a reel.",
+            "default": false,
+            "tier": "premium"
+        },
+        {
+            "id": "surprise",
+            "label": "Surprise clip",
+            "hint": "Plays the moment they tap the cover: a greeting, a meme, a dance. Up to 3, one after another, each from where you choose.",
+            "default": false,
+            "tier": "premium"
+        }
+    ],
+    "blocks": [],
+    "palettes": [],
+    "typography": [],
+    "effects": [],
+    "decor": [],
+    "variants": [],
+    "align": "center",
+    "summary": "A night flight for two. Check in at the gate, then pick the departure time, the place, a seat (every one is taken but one) and where to meet. Then the boarding pass, take-off, and a stamp in their passport.",
+    "coverEyebrow": "Now boarding",
+    "find": "fun date invite ask out airport flight plane travel trip boarding pass passport stamp departures board time place meet up pick up seat take off clouds",
+    "art": {
+        "dir": "fly-with-me",
+        "tint": "#ffb547",
+        "stageBg": "#06101f",
+        "stageInk": "#eef3ff",
+        "alt": "A night terminal: the departures board, a plane at the window and a boarding pass in a passport",
+        "galleryAlt": "A date invitation as a flight: the time, the place, a seat and where to meet, on a boarding pass"
+    },
+    "play": {
+        "game": "flight",
+        "art": []
+    },
+    "fields": [
+        {
+            "id": "myName",
+            "type": "text",
+            "label": "Me",
+            "placeholder": "Your name or nickname",
+            "maxLength": 24,
+            "tier": "free",
+            "group": "names",
+            "required": true,
+            "hint": "Messenger shows “… sent a magic” with your name and your first photo."
+        },
+        {
+            "id": "yourName",
+            "type": "text",
+            "label": "You",
+            "placeholder": "Their name or nickname",
+            "maxLength": 24,
+            "tier": "free",
+            "group": "names",
+            "required": true,
+            "hint": "The one you send it to."
+        },
+        {
+            "id": "myPhotos",
+            "type": "gallery",
+            "label": "Photos of me",
+            "tier": "free",
+            "group": "media",
+            "maxItems": 3,
+            "default": [
+                "photo-him-1",
+                "photo-him-2",
+                "photo-him-3"
+            ],
+            "hint": "Up to 3. Your first one holds the welcome sign at Gate 14."
+        },
+        {
+            "id": "yourPhotos",
+            "type": "gallery",
+            "label": "Photos of you",
+            "tier": "free",
+            "group": "media",
+            "maxItems": 3,
+            "default": [
+                "photo-her-1",
+                "photo-her-2",
+                "photo-her-3"
+            ],
+            "hint": "Up to 3. Their first one takes the window seat next to yours."
+        },
+        {
+            "id": "video1",
+            "type": "media",
+            "label": "Video 1",
+            "accept": [
+                "video"
+            ],
+            "tier": "free",
+            "group": "media",
+            "section": "reel",
+            "default": {
+                "source": "stock",
+                "id": "clip-night-drive"
+            }
+        },
+        {
+            "id": "video2",
+            "type": "media",
+            "label": "Video 2",
+            "accept": [
+                "video"
+            ],
+            "tier": "free",
+            "group": "media",
+            "section": "reel",
+            "default": {
+                "source": "stock",
+                "id": "clip-beach-sunset"
+            }
+        },
+        {
+            "id": "video3",
+            "type": "media",
+            "label": "Video 3",
+            "accept": [
+                "video"
+            ],
+            "tier": "free",
+            "group": "media",
+            "section": "reel",
+            "default": {
+                "source": "stock",
+                "id": "clip-hand-in-hand"
+            }
+        },
+        {
+            "id": "clip1",
+            "type": "media",
+            "label": "Surprise clip 1",
+            "accept": [
+                "video"
+            ],
+            "tier": "free",
+            "group": "media",
+            "section": "surprise",
+            "default": {
+                "source": "none"
+            }
+        },
+        {
+            "id": "clip2",
+            "type": "media",
+            "label": "Surprise clip 2",
+            "accept": [
+                "video"
+            ],
+            "tier": "free",
+            "group": "media",
+            "section": "surprise",
+            "default": {
+                "source": "none"
+            }
+        },
+        {
+            "id": "clip3",
+            "type": "media",
+            "label": "Surprise clip 3",
+            "accept": [
+                "video"
+            ],
+            "tier": "free",
+            "group": "media",
+            "section": "surprise",
+            "default": {
+                "source": "none"
+            }
+        },
+        {
+            "id": "line1",
+            "label": "What you say first",
+            "maxLength": 40,
+            "default": "Fly with me, babe? ✈️",
+            "type": "text",
+            "tier": "premium",
+            "group": "words"
+        },
+        {
+            "id": "message",
+            "type": "textarea",
+            "label": "Last words, in their passport",
+            "maxLength": 200,
+            "default": "Wherever we land, as long as it’s with you.\nSee you at the gate 😘",
+            "tier": "premium",
+            "group": "words"
+        },
+        {
+            "id": "music",
+            "type": "audio",
+            "label": "Music",
+            "tier": "premium",
+            "group": "media",
+            "default": {
+                "source": "stock",
+                "id": "music-skyline"
+            }
+        }
+    ],
+    "sample": {
+        "fields": {
+            "myName": "Paolo",
+            "yourName": "Bea"
+        }
+    }
+}

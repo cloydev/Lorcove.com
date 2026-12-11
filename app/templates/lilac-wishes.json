@@ -1,0 +1,497 @@
+{
+    "id": "lilac-wishes",
+    "version": 1,
+    "name": "Lilac Wishes",
+    "occasion": "birthday",
+    "access": "free",
+    "summary": "A pearl envelope opens, an iridescent card glides out, and a ribbon of glass writes across it.",
+    "coverEyebrow": "A birthday surprise",
+    "ctaWho": [
+        "for {recipient}",
+        "from {sender}"
+    ],
+    "srTitle": "A birthday greeting for {recipient|you}",
+    "slugPatterns": [
+        "Happy-Birthday-{recipient}",
+        "{recipient}-from-{sender}",
+        "From-{sender}"
+    ],
+    "fields": [
+        {
+            "id": "recipient",
+            "type": "text",
+            "label": "To (their name)",
+            "placeholder": "Their name",
+            "maxLength": 40,
+            "tier": "premium",
+            "group": "names",
+            "hint": "Optional. Without it, the card says who it is from."
+        },
+        {
+            "id": "sender",
+            "type": "text",
+            "label": "Your name",
+            "placeholder": "Name or nickname",
+            "maxLength": 40,
+            "tier": "free",
+            "group": "names",
+            "required": true
+        },
+        {
+            "id": "greeting",
+            "type": "choice",
+            "label": "Greeting",
+            "tier": "premium",
+            "group": "words",
+            "default": "happy",
+            "choices": [
+                {
+                    "id": "happy",
+                    "label": "Happy birthday!"
+                },
+                {
+                    "id": "kaarawan",
+                    "label": "Maligayang kaarawan!"
+                },
+                {
+                    "id": "cheers",
+                    "label": "Cheers to another year!"
+                }
+            ]
+        },
+        {
+            "id": "headline",
+            "type": "text",
+            "label": "Your own greeting",
+            "maxLength": 40,
+            "tier": "premium",
+            "group": "words",
+            "overrides": "greeting"
+        },
+        {
+            "id": "message",
+            "type": "textarea",
+            "label": "Birthday wish",
+            "maxLength": 420,
+            "tier": "premium",
+            "group": "words",
+            "section": "message",
+            "default": "Wishing you a year full of good food, loud laughter and every small joy you deserve. Happy birthday!"
+        },
+        {
+            "id": "photo",
+            "type": "media",
+            "label": "Photo or clip",
+            "accept": [
+                "image",
+                "video"
+            ],
+            "tier": "free",
+            "group": "media",
+            "section": "media",
+            "default": {
+                "source": "none"
+            }
+        },
+        {
+            "id": "film",
+            "type": "media",
+            "label": "Video or photo from the camera",
+            "accept": [
+                "video",
+                "image"
+            ],
+            "tier": "free",
+            "group": "media",
+            "section": "film",
+            "default": {
+                "source": "stock",
+                "id": "clip-birthday"
+            }
+        },
+        {
+            "id": "filmCaption",
+            "type": "text",
+            "label": "Words under it",
+            "maxLength": 48,
+            "tier": "premium",
+            "group": "media",
+            "section": "film",
+            "default": ""
+        },
+        {
+            "id": "gallery",
+            "type": "gallery",
+            "label": "Photos",
+            "tier": "free",
+            "group": "media",
+            "section": "gallery",
+            "maxItems": 6,
+            "default": [
+                "photo-balloons",
+                "photo-parcel",
+                "photo-ribbon"
+            ]
+        },
+        {
+            "id": "music",
+            "type": "audio",
+            "label": "Music",
+            "tier": "premium",
+            "group": "media",
+            "default": {
+                "source": "stock",
+                "id": "music-lilac"
+            }
+        }
+    ],
+    "computed": {
+        "greetingText": {
+            "from": "headline",
+            "fallbackChoice": "greeting"
+        }
+    },
+    "sections": [
+        {
+            "id": "media",
+            "label": "Photo or clip",
+            "default": true,
+            "tier": "free"
+        },
+        {
+            "id": "message",
+            "label": "Birthday wish",
+            "default": true,
+            "tier": "premium"
+        },
+        {
+            "id": "film",
+            "label": "Video",
+            "default": true,
+            "tier": "premium"
+        },
+        {
+            "id": "gallery",
+            "label": "Photos",
+            "default": true,
+            "tier": "premium"
+        },
+        {
+            "id": "signature",
+            "label": "Signature",
+            "default": true,
+            "tier": "premium"
+        }
+    ],
+    "blocks": [
+        {
+            "id": "film",
+            "type": "film",
+            "section": "film",
+            "field": "film",
+            "or": "photo",
+            "cover": [
+                "{recipient}",
+                "{greetingText}"
+            ],
+            "caption": [
+                "{filmCaption}",
+                "From {sender}"
+            ],
+            "over": [
+                "{greetingText}"
+            ],
+            "names": [
+                "{recipient}",
+                "{greetingText}"
+            ],
+            "lead": [
+                "{greetingText}"
+            ],
+            "words": "message",
+            "alt": "An instant camera prints a moving picture"
+        },
+        {
+            "id": "message",
+            "type": "message",
+            "section": "message",
+            "title": "{greetingText}",
+            "body": "message",
+            "media": "photo",
+            "mediaSection": "media"
+        },
+        {
+            "id": "gallery",
+            "type": "gallery",
+            "field": "gallery",
+            "section": "gallery",
+            "title": "Little moments"
+        },
+        {
+            "id": "signature",
+            "type": "signature",
+            "section": "signature",
+            "lead": "With love,",
+            "name": "sender"
+        }
+    ],
+    "sample": {
+        "fields": {
+            "sender": "Alex",
+            "greeting": "happy"
+        }
+    },
+    "find": "birthday lilac purple envelope glass ribbon card modern",
+    "align": "left",
+    "art": {
+        "dir": "lilac-wishes",
+        "tint": "#c9b2fb",
+        "stageBg": "#d3c6fb",
+        "stageInk": "#1d0d5c",
+        "alt": "A lilac envelope with an iridescent card and a glass ribbon",
+        "galleryAlt": "A lilac envelope with a glass birthday card"
+    },
+    "typography": [
+        {
+            "id": "modern",
+            "label": "Modern",
+            "tier": "free",
+            "display": "Google Sans Flex",
+            "text": "Google Sans Flex",
+            "weight": 700,
+            "track": -0.035
+        },
+        {
+            "id": "round",
+            "label": "Round",
+            "tier": "premium",
+            "display": "Lorcove Round",
+            "text": "Google Sans Flex",
+            "weight": 800,
+            "track": -0.02,
+            "size": 0.98
+        },
+        {
+            "id": "script",
+            "label": "Hand script",
+            "tier": "premium",
+            "display": "Great Vibes",
+            "text": "Google Sans Flex",
+            "weight": 400,
+            "track": 0,
+            "size": 1.2
+        }
+    ],
+    "palettes": [
+        {
+            "id": "lilac",
+            "label": "Lilac",
+            "tier": "free",
+            "swatch": [
+                "#e2d5ff",
+                "#6a2be2"
+            ],
+            "vars": {
+                "--bg": "#f3eeff",
+                "--bg2": "#e2d5ff",
+                "--surface": "#ffffff",
+                "--ink": "#1d0d5c",
+                "--muted": "#5d5087",
+                "--accent": "#6a2be2",
+                "--on-bg": "#1d0d5c",
+                "--on-bg-muted": "#5d5087",
+                "--glow": "#a98bff"
+            }
+        },
+        {
+            "id": "night",
+            "label": "Violet night",
+            "tier": "premium",
+            "swatch": [
+                "#150b3c",
+                "#8d5bff"
+            ],
+            "vars": {
+                "--bg": "#150b3c",
+                "--bg2": "#24125f",
+                "--surface": "#ffffff",
+                "--ink": "#1d0d5c",
+                "--muted": "#5d5087",
+                "--accent": "#6a2be2",
+                "--on-bg": "#f2ecff",
+                "--on-bg-muted": "#bcaeea",
+                "--glow": "#9d78ff"
+            }
+        },
+        {
+            "id": "sky",
+            "label": "Sky",
+            "tier": "premium",
+            "swatch": [
+                "#dbeeff",
+                "#2b78d8"
+            ],
+            "vars": {
+                "--bg": "#e9f4ff",
+                "--bg2": "#cfe6ff",
+                "--surface": "#ffffff",
+                "--ink": "#0e2c59",
+                "--muted": "#4f6a8f",
+                "--accent": "#2268c6",
+                "--on-bg": "#0e2c59",
+                "--on-bg-muted": "#4f6a8f",
+                "--glow": "#7cc0ff"
+            }
+        }
+    ],
+    "effects": [
+        {
+            "id": "motes",
+            "label": "Floating light",
+            "default": true,
+            "tier": "premium"
+        },
+        {
+            "id": "bokeh",
+            "label": "Soft lights",
+            "default": false,
+            "tier": "studio"
+        }
+    ],
+    "decor": [],
+    "variants": [],
+    "scene": {
+        "film": {
+            "aspect": {
+                "portrait": 0.5,
+                "landscape": 1.7778
+            },
+            "width": {
+                "portrait": 720,
+                "landscape": 1440
+            }
+        },
+        "focus": {
+            "portrait": [
+                0.07,
+                0.19,
+                0.86,
+                0.61
+            ],
+            "landscape": [
+                0.25,
+                0.1,
+                0.58,
+                0.86
+            ]
+        },
+        "slots": {
+            "card": {
+                "pose": "settled",
+                "tone": "paper",
+                "on": [
+                    0.02,
+                    0.03,
+                    0.66,
+                    0.76
+                ],
+                "lines": [
+                    {
+                        "text": "{greetingText}",
+                        "style": "title"
+                    },
+                    {
+                        "text": "{recipient}",
+                        "style": "name",
+                        "requires": "recipient"
+                    },
+                    {
+                        "text": "From {sender}",
+                        "style": "sign",
+                        "requires": "sender"
+                    }
+                ]
+            }
+        },
+        "anchors": {
+            "heart": {
+                "portrait": [
+                    0.5,
+                    0.4
+                ],
+                "landscape": [
+                    0.5,
+                    0.4
+                ]
+            }
+        },
+        "ambient": {
+            "particles": [
+                {
+                    "kind": "motes",
+                    "effect": "motes",
+                    "origin": "heart",
+                    "color": "255,255,255",
+                    "count": 18
+                },
+                {
+                    "kind": "bokeh",
+                    "effect": "bokeh",
+                    "count": 12,
+                    "colors": [
+                        "206,180,255",
+                        "178,224,255",
+                        "255,202,240"
+                    ],
+                    "avoid": {
+                        "portrait": [
+                            0.14,
+                            0.2,
+                            0.72,
+                            0.34
+                        ],
+                        "landscape": [
+                            0.34,
+                            0.12,
+                            0.32,
+                            0.5
+                        ]
+                    }
+                }
+            ]
+        }
+    },
+    "quick": [
+        {
+            "field": "sender",
+            "label": "Your name",
+            "placeholder": "Your name"
+        }
+    ],
+    "story": {
+        "look": "camera",
+        "paper": "pearl",
+        "pages": {
+            "message": {
+                "open": "ribbon",
+                "air": "hearts",
+                "burst": "hearts"
+            },
+            "film": {
+                "open": "book",
+                "air": "sparkle",
+                "burst": "photos"
+            },
+            "gallery": {
+                "open": "line",
+                "air": "butterflies",
+                "burst": "none"
+            },
+            "signature": {
+                "open": "lift",
+                "air": "bubbles",
+                "burst": "butterflies"
+            }
+        }
+    }
+}

@@ -1,0 +1,83 @@
+/* The short pages with ads that unlock a free upload (views/pages/unlock.php, js/unlock.js). One screen, no scrolling to
+   the button; what moves, moves with transform and opacity only. Every class starts with ul- (site.css owns the short ones). */
+.page-unlock { --top-h: clamp(68px, 5.4vw, 84px); }
+.page-unlock .foot { display: none; }
+.ul { position: relative; isolation: isolate; display: grid; justify-items: center; align-content: start; gap: 16px; min-height: calc(100svh - var(--top-h)); padding: clamp(12px, 3.2vh, 44px) var(--side) 28px; overflow: clip; }
+
+/* soft light behind the card */
+.ul-glow { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.ul-glow i { position: absolute; width: 46vmax; height: 46vmax; border-radius: 50%; opacity: .5; animation: ul-drift 18s ease-in-out infinite alternate; } /* soft from the gradient itself: no blur layer */
+.ul-glow i:nth-child(1) { left: -14vmax; top: -18vmax; background: radial-gradient(circle, #c9b5ff, transparent 68%); }
+.ul-glow i:nth-child(2) { right: -16vmax; top: 4vh; background: radial-gradient(circle, #a9e6ff, transparent 66%); animation-duration: 22s; animation-delay: -6s; }
+.ul-glow i:nth-child(3) { left: 30%; bottom: -26vmax; background: radial-gradient(circle, #ffc6ec, transparent 66%); animation-duration: 26s; animation-delay: -12s; }
+@keyframes ul-drift { to { transform: translate3d(4vmax, 3vmax, 0) scale(1.08); } }
+
+.ul-card { position: relative; width: min(440px, 100%); padding: clamp(18px, 3vh, 30px) clamp(18px, 4.5vw, 32px) clamp(16px, 2.6vh, 26px); border-radius: 30px; text-align: center;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .94), rgba(255, 255, 255, .80)); border: 1px solid rgba(255, 255, 255, .95); box-shadow: 0 1px 0 rgba(255, 255, 255, .8) inset, var(--sh3);
+  animation: ul-in .8s var(--ease) both; }
+@keyframes ul-in { from { opacity: 0; transform: translateY(18px) scale(.98); } }
+.ul-card h1 { margin: 2px 0 6px; font-size: clamp(1.55rem, 1.2rem + 1.6vw, 2.1rem); letter-spacing: -.035em; }
+.ul-eyebrow { margin: 0; color: var(--v2); font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.ul-sub { margin: 0 auto 16px; max-width: 30em; color: var(--ink2); font-size: 15.5px; line-height: 1.45; }
+.ul-err { display: flex; gap: 8px; align-items: center; justify-content: center; margin: -4px 0 12px; color: var(--err); font-size: 14.5px; font-weight: 600; }
+.ul-fine { margin: 12px 0 0; color: var(--ink3); font-size: 13.5px; line-height: 1.45; } .ul-fine a { white-space: nowrap; }
+
+/* the steps */
+.ul-track { display: flex; justify-content: center; align-items: center; margin: 0 auto clamp(6px, 1.4vh, 14px); padding: 0; counter-reset: s; }
+.ul-track li { display: flex; align-items: center; }
+.ul-track li + li::before { content: ""; width: clamp(26px, 8vw, 44px); height: 3px; margin: 0 6px; border-radius: 3px; background: var(--line); }
+.ul-track li.done + li::before, .ul-track li.done::before { background: linear-gradient(90deg, #8b5cf6, #6f31ec); }
+.ul-track span { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: #fff; border: 2px solid var(--line2); color: var(--ink3); font-size: 14px; font-weight: 700; }
+.ul-track .done span { background: var(--grad); border-color: transparent; color: #fff; }
+.ul-track .now span { position: relative; border-color: var(--v); color: var(--v2); }
+.ul-ping { position: absolute; inset: -6px; border-radius: 50%; border: 2px solid rgba(111, 49, 236, .35); animation: ul-ping 1.8s var(--ease) infinite; }
+@keyframes ul-ping { from { transform: scale(.8); opacity: 1; } to { transform: scale(1.35); opacity: 0; } }
+
+/* the padlock: a 3D glass lock whose shackle rises a little more on every step */
+.ul-lock { --open: 0; position: relative; width: 128px; height: clamp(120px, 18vh, 150px); margin: 0 auto clamp(6px, 1.2vh, 12px); perspective: 700px; animation: ul-float 4.6s ease-in-out infinite; }
+@keyframes ul-float { 0%, 100% { transform: translateY(0) rotateZ(-1.5deg); } 50% { transform: translateY(-7px) rotateZ(1.5deg); } }
+.ul-shackle { position: absolute; left: 50%; bottom: 52%; width: 70px; height: 66px; margin-left: -35px; transform-style: preserve-3d; transform-origin: 85% 100%; transform: translateY(calc(var(--open) * -16px)) rotateY(calc(var(--open) * 38deg)); transition: transform .9s var(--spring); }
+.ul-shackle i, .ul-shackle::before { content: ""; position: absolute; inset: 0; border: 13px solid transparent; border-bottom: 0; border-radius: 40px 40px 0 0; }
+.ul-shackle::before { border-color: #b8b2cc; border-bottom-color: transparent; filter: drop-shadow(0 6px 8px rgba(40, 16, 110, .25)); }
+.ul-shackle i { inset: 2px 3px 0; border-width: 4px; border-color: rgba(255, 255, 255, .85); border-bottom: 0; border-radius: 36px 36px 0 0; opacity: .8; }
+.ul-body { position: absolute; left: 50%; bottom: 0; width: 118px; height: 58%; margin-left: -59px; overflow: hidden; border-radius: 26px; transform: rotateX(8deg); transform-origin: 50% 100%;
+  background: linear-gradient(155deg, #a98bff 0%, #7a3ff2 46%, #4c17b8 100%); box-shadow: inset 0 2px 0 rgba(255, 255, 255, .55), inset 0 -10px 18px rgba(30, 4, 90, .45), 0 22px 34px -12px rgba(76, 23, 184, .75); }
+.ul-face { position: absolute; inset: 8px 10px auto; height: 38%; border-radius: 18px 18px 40% 40%; background: linear-gradient(180deg, rgba(255, 255, 255, .55), rgba(255, 255, 255, 0)); }
+.ul-hole { position: absolute; left: 50%; top: 46%; width: 16px; height: 26px; margin: -10px 0 0 -8px; border-radius: 8px 8px 4px 4px; background: radial-gradient(circle at 50% 32%, #1b0b45 0 7px, transparent 7.5px), linear-gradient(#1b0b45, #1b0b45) 50% 100% / 6px 14px no-repeat; opacity: .82; }
+.ul-shine { position: absolute; top: -20%; bottom: -20%; left: -40%; width: 34%; background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .7), transparent); transform: translateX(0) skewX(-14deg); animation: ul-shine 3.6s var(--ease) infinite; }
+@keyframes ul-shine { 0%, 55% { transform: translateX(0) skewX(-14deg); } 100% { transform: translateX(560%) skewX(-14deg); } }
+.ul-orbit { position: absolute; left: 50%; top: 58%; width: 0; height: 0; animation: ul-spin 9s linear infinite; }
+.ul-orbit i { position: absolute; width: 8px; height: 8px; margin: -4px; border-radius: 50%; background: radial-gradient(circle, #fff 0 30%, #c9b5ff 60%, transparent 70%); transform: rotate(calc(var(--k) * 60deg)) translateX(78px) scale(calc(.6 + var(--open) * .8)); opacity: calc(.35 + var(--open) * .65); }
+@keyframes ul-spin { to { transform: rotate(360deg); } }
+.ul-kind { position: absolute; right: 0; bottom: 8%; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 14px; background: #fff; color: var(--v2); box-shadow: 0 10px 22px -10px rgba(40, 16, 110, .6); transform: rotate(8deg); }
+.ul-lock.opened .ul-shackle { transform: translateY(-22px) rotateY(150deg); }
+.ul-lock.opened { animation: ul-pop .7s var(--spring) both; }
+@keyframes ul-pop { 40% { transform: scale(1.1) rotateZ(-3deg); } }
+
+/* the button counts the wait down, then it is ready */
+.ul-go { overflow: hidden; }
+.ul-go[aria-disabled="true"] { cursor: progress; opacity: 1; }
+.ul-go[aria-disabled="true"]::before { background: linear-gradient(180deg, #a69cc9, #8d81ba); box-shadow: none; }
+.ul-fill { position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: var(--grad); transform: scaleX(0); transform-origin: 0 50%; }
+.ul-go:not([aria-disabled="true"]) .ul-fill { transform: none; }
+.ul-label b { display: inline-block; min-width: 1.2em; font-variant-numeric: tabular-nums; }
+.ul-go .ic.go { transition: transform .5s var(--spring), opacity .3s; }
+.ul-go[aria-disabled="true"] .ic.go { opacity: .5; }
+.ul-go.ready { animation: ul-ready 1.9s var(--ease) 1 both; }
+@keyframes ul-ready { 0% { transform: scale(.96); } 18% { transform: scale(1.035); } 36%, 100% { transform: none; } }
+.ul-gleam { position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, .42) 50%, transparent 70%); opacity: 0; }
+.ul-go.ready .ul-gleam { animation: ul-gleam 2.6s var(--ease) .3s infinite; }
+@keyframes ul-gleam { 0% { transform: translateX(-70%); opacity: 0; } 25% { opacity: 1; } 60%, 100% { transform: translateX(70%); opacity: 0; } }
+.ul-go[aria-busy="true"] { cursor: progress; }
+.ul-go[aria-busy="true"] .ic.go { animation: spin .8s linear infinite; }
+
+/* the owner's ads */
+.ul-ads { display: grid; justify-items: center; gap: 6px; width: min(728px, 100%); }
+.ul-ads > small { color: var(--ink3); font-size: 11.5px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
+
+/* leaving for the next step */
+.ul.leave .ul-card { animation: ul-out .45s var(--ease) both; }
+@keyframes ul-out { to { opacity: 0; transform: translateX(-26px) scale(.98); } }
+
+@media (max-height: 640px) { .ul-lock { height: 104px; width: 112px; } .ul-sub { margin-bottom: 12px; } .ul-card h1 { font-size: 1.45rem; } }
+@media (prefers-reduced-motion: reduce) { .ul-glow i, .ul-lock, .ul-shine, .ul-orbit, .ul-ping, .ul-gleam { animation: none; } } /* the card still arrives and the lock still opens */

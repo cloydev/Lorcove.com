@@ -1,0 +1,543 @@
+{
+    "id": "paskong-parol",
+    "version": 1,
+    "name": "Paskong Parol",
+    "occasion": "christmas",
+    "access": "free",
+    "summary": "A capiz star lights up against emerald silk, and the card under it turns to show your greeting.",
+    "coverEyebrow": "A Christmas greeting",
+    "fields": [
+        {
+            "id": "recipient",
+            "type": "text",
+            "label": "To (their name)",
+            "placeholder": "Their name",
+            "maxLength": 40,
+            "tier": "premium",
+            "group": "names",
+            "hint": "Optional. Leave it empty to greet everyone."
+        },
+        {
+            "id": "sender",
+            "type": "text",
+            "label": "Your name",
+            "placeholder": "Name or nickname",
+            "maxLength": 40,
+            "tier": "free",
+            "group": "names",
+            "required": true
+        },
+        {
+            "id": "greeting",
+            "type": "choice",
+            "label": "Greeting",
+            "tier": "premium",
+            "group": "words",
+            "default": "pasko",
+            "choices": [
+                {
+                    "id": "pasko",
+                    "label": "Maligayang Pasko!"
+                },
+                {
+                    "id": "merry",
+                    "label": "Merry Christmas!"
+                },
+                {
+                    "id": "both",
+                    "label": "Merry Christmas & Maligayang Pasko"
+                }
+            ]
+        },
+        {
+            "id": "headline",
+            "type": "text",
+            "label": "Your own greeting",
+            "placeholder": "e.g. Merry Christmas, Lola!",
+            "maxLength": 48,
+            "tier": "premium",
+            "group": "words",
+            "overrides": "greeting"
+        },
+        {
+            "id": "message",
+            "type": "textarea",
+            "label": "Message",
+            "maxLength": 420,
+            "tier": "premium",
+            "group": "words",
+            "default": "May the light of the parol guide you home and keep your heart warm all season. Wishing you peace, good food and the people you love around the table.",
+            "section": "message"
+        },
+        {
+            "id": "photo",
+            "type": "media",
+            "label": "Photo or clip",
+            "accept": [
+                "image",
+                "video"
+            ],
+            "tier": "free",
+            "group": "media",
+            "default": {
+                "source": "stock",
+                "id": "photo-star"
+            },
+            "section": "media"
+        },
+        {
+            "id": "film",
+            "type": "media",
+            "label": "Video or photo behind the window",
+            "accept": [
+                "video",
+                "image"
+            ],
+            "tier": "free",
+            "group": "media",
+            "section": "film",
+            "default": {
+                "source": "stock",
+                "id": "clip-christmas"
+            }
+        },
+        {
+            "id": "filmCaption",
+            "type": "text",
+            "label": "Words under it",
+            "maxLength": 48,
+            "tier": "premium",
+            "group": "media",
+            "section": "film",
+            "default": ""
+        },
+        {
+            "id": "gallery",
+            "type": "gallery",
+            "label": "Photos",
+            "tier": "free",
+            "group": "media",
+            "section": "gallery",
+            "maxItems": 6,
+            "default": [
+                "photo-star",
+                "photo-ornaments",
+                "photo-lantern"
+            ]
+        },
+        {
+            "id": "music",
+            "type": "audio",
+            "label": "Music",
+            "tier": "premium",
+            "group": "media",
+            "default": {
+                "source": "stock",
+                "id": "music-parol"
+            }
+        },
+        {
+            "id": "countdown",
+            "type": "countdown",
+            "label": "Count down to",
+            "tier": "premium",
+            "group": "timing",
+            "preset": "christmas",
+            "eventLabel": "Christmas",
+            "section": "countdown"
+        }
+    ],
+    "computed": {
+        "greetingText": {
+            "from": "headline",
+            "fallbackChoice": "greeting"
+        }
+    },
+    "sections": [
+        {
+            "id": "countdown",
+            "label": "Countdown",
+            "default": true,
+            "tier": "premium"
+        },
+        {
+            "id": "message",
+            "label": "Message",
+            "default": true,
+            "tier": "premium"
+        },
+        {
+            "id": "film",
+            "label": "Video",
+            "default": true,
+            "tier": "premium"
+        },
+        {
+            "id": "gallery",
+            "label": "Photos",
+            "default": true,
+            "tier": "premium"
+        },
+        {
+            "id": "media",
+            "label": "Photo or clip",
+            "default": true,
+            "tier": "free"
+        },
+        {
+            "id": "signature",
+            "label": "Signature",
+            "default": true,
+            "tier": "premium"
+        }
+    ],
+    "sample": {
+        "fields": {
+            "sender": "Alex",
+            "greeting": "pasko"
+        }
+    },
+    "blocks": [
+        {
+            "id": "film",
+            "type": "film",
+            "section": "film",
+            "field": "film",
+            "or": "photo",
+            "cover": [
+                "{recipient}",
+                "{greetingText}"
+            ],
+            "caption": [
+                "{filmCaption}",
+                "From {sender}"
+            ],
+            "over": [
+                "{greetingText}"
+            ],
+            "names": [
+                "{recipient}",
+                "{greetingText}"
+            ],
+            "lead": [
+                "{greetingText}"
+            ],
+            "words": "message",
+            "alt": "A capiz window opens on a video"
+        },
+        {
+            "type": "countdown",
+            "field": "countdown",
+            "section": "countdown",
+            "kicker": "Counting down to {label:countdown}",
+            "arrived": "{greetingText}",
+            "arrivedNote": "It is Christmas. Salamat for being part of our year.",
+            "id": "countdown"
+        },
+        {
+            "type": "message",
+            "section": "message",
+            "title": "{greetingText}",
+            "body": "message",
+            "media": "photo",
+            "mediaSection": "media",
+            "id": "message"
+        },
+        {
+            "id": "gallery",
+            "type": "gallery",
+            "field": "gallery",
+            "section": "gallery",
+            "title": "Pasko moments"
+        },
+        {
+            "type": "signature",
+            "section": "signature",
+            "lead": "With love,",
+            "name": "sender",
+            "id": "signature"
+        }
+    ],
+    "slugPatterns": [
+        "{recipient}-from-{sender}",
+        "For-{recipient}",
+        "From-{sender}"
+    ],
+    "find": "christmas pasko parol star lantern capiz emerald green gold",
+    "art": {
+        "dir": "paskong-parol",
+        "tint": "#0d6a5c",
+        "stageBg": "#04211f",
+        "stageInk": "#f7edd2",
+        "alt": "A capiz parol glowing against emerald silk, with a paper card on a red ribbon",
+        "galleryAlt": "A glowing capiz star with a Christmas card"
+    },
+    "typography": [
+        {
+            "id": "classic",
+            "label": "Classic",
+            "tier": "free",
+            "display": "Instrument Serif",
+            "text": "Google Sans Flex",
+            "weight": 400,
+            "track": -0.018,
+            "size": 1.12
+        },
+        {
+            "id": "wide",
+            "label": "Wide",
+            "tier": "premium",
+            "display": "Lorcove Wide",
+            "text": "Google Sans Flex",
+            "weight": 300,
+            "track": 0.03,
+            "size": 0.72,
+            "caps": true
+        },
+        {
+            "id": "script",
+            "label": "Hand script",
+            "tier": "premium",
+            "display": "Great Vibes",
+            "text": "Google Sans Flex",
+            "weight": 400,
+            "track": 0,
+            "size": 1.2
+        }
+    ],
+    "palettes": [
+        {
+            "id": "emerald",
+            "label": "Emerald",
+            "tier": "free",
+            "swatch": [
+                "#04211f",
+                "#e9a23b"
+            ],
+            "vars": {
+                "--bg": "#04211f",
+                "--bg2": "#083a34",
+                "--surface": "#fdf6e6",
+                "--ink": "#12332c",
+                "--muted": "#57705f",
+                "--accent": "#a76a14",
+                "--on-bg": "#f7edd2",
+                "--on-bg-muted": "#b6cdbf",
+                "--glow": "#ffcf7a"
+            }
+        },
+        {
+            "id": "noche",
+            "label": "Noche Buena",
+            "tier": "premium",
+            "swatch": [
+                "#33060f",
+                "#e0b25a"
+            ],
+            "vars": {
+                "--bg": "#2c0610",
+                "--bg2": "#48101d",
+                "--surface": "#fdf4e6",
+                "--ink": "#3c0a16",
+                "--muted": "#7d4b50",
+                "--accent": "#a8283c",
+                "--on-bg": "#fbead2",
+                "--on-bg-muted": "#dcb4a8",
+                "--glow": "#ffcf8a"
+            }
+        },
+        {
+            "id": "snow",
+            "label": "Pearl",
+            "tier": "premium",
+            "swatch": [
+                "#f4efe4",
+                "#a8661c"
+            ],
+            "vars": {
+                "--bg": "#f5f0e6",
+                "--bg2": "#e6dcc8",
+                "--surface": "#fffdf8",
+                "--ink": "#33271a",
+                "--muted": "#766754",
+                "--accent": "#a05f18",
+                "--on-bg": "#33271a",
+                "--on-bg-muted": "#766754",
+                "--glow": "#ffcf7a"
+            }
+        }
+    ],
+    "effects": [
+        {
+            "id": "lamps",
+            "label": "Running lights",
+            "default": true,
+            "tier": "premium"
+        },
+        {
+            "id": "motes",
+            "label": "Floating light",
+            "default": true,
+            "tier": "premium"
+        },
+        {
+            "id": "lusis",
+            "label": "Lusis sparklers",
+            "default": false,
+            "tier": "studio"
+        }
+    ],
+    "decor": [],
+    "variants": [],
+    "scene": {
+        "film": {
+            "aspect": {
+                "portrait": 0.5,
+                "landscape": 1.7778
+            },
+            "width": {
+                "portrait": 720,
+                "landscape": 1440
+            }
+        },
+        "focus": {
+            "portrait": [
+                0.09,
+                0.08,
+                0.82,
+                0.78
+            ],
+            "landscape": [
+                0.33,
+                0.05,
+                0.34,
+                0.88
+            ]
+        },
+        "slots": {
+            "cover": {
+                "pose": "closed",
+                "tone": "paper",
+                "on": [
+                    0,
+                    0,
+                    1,
+                    1
+                ],
+                "lines": [
+                    {
+                        "text": "{coverEyebrow}",
+                        "style": "eyebrow"
+                    },
+                    {
+                        "text": "for {recipient}",
+                        "style": "name",
+                        "requires": "recipient"
+                    },
+                    {
+                        "text": "from {sender}",
+                        "style": "name",
+                        "requires": "sender",
+                        "unless": "recipient"
+                    }
+                ]
+            },
+            "card": {
+                "pose": "settled",
+                "tone": "paper",
+                "on": [
+                    0,
+                    0,
+                    1,
+                    1
+                ],
+                "lines": [
+                    {
+                        "text": "For {recipient}",
+                        "style": "eyebrow",
+                        "requires": "recipient"
+                    },
+                    {
+                        "text": "{greetingText}",
+                        "style": "title"
+                    },
+                    {
+                        "text": "with love, {sender}",
+                        "style": "sign",
+                        "requires": "sender"
+                    }
+                ]
+            }
+        },
+        "anchors": {
+            "star": {
+                "portrait": [
+                    0.5,
+                    0.29
+                ],
+                "landscape": [
+                    0.5,
+                    0.31
+                ]
+            }
+        },
+        "ambient": {
+            "particles": [
+                {
+                    "kind": "lamps",
+                    "effect": "lamps",
+                    "color": "255,206,130"
+                },
+                {
+                    "kind": "motes",
+                    "effect": "motes",
+                    "origin": "star",
+                    "color": "255,210,140",
+                    "count": 22
+                },
+                {
+                    "kind": "lusis",
+                    "effect": "lusis"
+                }
+            ]
+        }
+    },
+    "quick": [
+        {
+            "field": "sender",
+            "label": "Your name",
+            "placeholder": "Your name"
+        }
+    ],
+    "story": {
+        "look": "capiz",
+        "paper": "kraft",
+        "pages": {
+            "countdown": {
+                "open": "lights",
+                "air": "snow",
+                "burst": "sparkle"
+            },
+            "message": {
+                "open": "parcel",
+                "air": "fireflies",
+                "burst": "none"
+            },
+            "film": {
+                "open": "book",
+                "air": "lights",
+                "burst": "sparkle"
+            },
+            "gallery": {
+                "open": "baubles",
+                "air": "snow",
+                "burst": "none"
+            },
+            "signature": {
+                "open": "blind",
+                "air": "fireflies",
+                "burst": "stars"
+            }
+        }
+    }
+}

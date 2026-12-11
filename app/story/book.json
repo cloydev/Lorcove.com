@@ -1,0 +1,36 @@
+{
+    "id": "storybook",
+    "fields": [
+        { "id": "title", "type": "text" },
+        { "id": "caption", "type": "text" },
+        { "id": "lead", "type": "text" },
+        { "id": "over", "type": "text" },
+        { "id": "names", "type": "text" },
+        { "id": "words", "type": "text" },
+        { "id": "media", "type": "media" }
+    ],
+    "variants": [
+        { "id": "look", "default": "ivory", "options": [{ "id": "ivory" }, { "id": "lilac", "suffix": "-lilac" }, { "id": "coral", "suffix": "-coral" }, { "id": "crimson", "suffix": "-crimson" }, { "id": "midnight", "suffix": "-midnight" }] }
+    ],
+    "tones": {
+        "ivory": { "cover": "#a87a2a", "table": "#cdbf9f" },
+        "lilac": { "cover": "#fbe9ae", "table": "#c9bfcf" },
+        "coral": { "cover": "#fff0c2", "table": "#e2c79a" },
+        "crimson": { "cover": "#f6d98c", "table": "#5d7b5f" },
+        "midnight": { "cover": "#f6d98c", "table": "#7d7a8e" }
+    },
+    "play": { "from": [0.30, 0.32, 0.45, 0.20], "after": 720, "sound": "book" },
+    "scene": {
+        "film": {
+            "aspect": { "portrait": 0.5, "landscape": 1.7778 },
+            "width": { "portrait": 720, "landscape": 1440 },
+            "photo": { "field": "media", "face": "settled", "on": [0, 0, 1, 0.8] }
+        },
+        "focus": { "portrait": [0.04, 0.15, 0.93, 0.66], "landscape": [0.17, 0.04, 0.66, 0.92] },
+        "slots": {
+            "cover": { "pose": "closed", "on": [0, 0, 1, 1], "lines": [{ "text": "{title}", "style": "names" }] },
+            "caption": { "pose": "settled", "on": [0, 0.82, 1, 0.18], "lines": [{ "text": "{caption}", "style": "name" }] },
+            "left": { "pose": "settled", "face": "left", "only": "landscape", "on": [0.09, 0.07, 0.82, 0.80], "lines": [{ "text": "{over}", "style": "eyebrow" }, { "text": "{names}", "style": "names" }] }
+        }
+    }
+}
